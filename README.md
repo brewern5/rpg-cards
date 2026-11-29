@@ -72,6 +72,12 @@ node tools/check.mjs my-deck.json another-deck.json
 
 Use the same `--preset` and `--arrangement` options as for PDF generation. The check exits with an error for clipped text or cards outside the page. It writes a JSON report and screenshots to `dist/report/`, with zero-based indices that match the cards in each deck file.
 
+### Game data
+
+Run `npm run validate` to check the SRD and homebrew JSON files. Use `npm run validate -- --data <dir>` for a separate data directory. See the [homebrew example](data/custom/README.md) for the file format.
+
+This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at <https://www.dndbeyond.com/srd>. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at <https://creativecommons.org/licenses/by/4.0/legalcode>.
+
 Support
 =======
 

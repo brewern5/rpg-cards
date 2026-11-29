@@ -1,0 +1,17 @@
+[
+  {
+    "id": "moonlight-dagger",
+    "name": "Moonlight Dagger +1",
+    "type": "weapon",
+    "rarity": "uncommon",
+    "attunement": false,
+    "base": "weapon:dagger",
+    "bonus": 1,
+    "charges": {
+      "max": 3,
+      "recharge": "Regains all expended charges at dawn."
+    },
+    "effect": "While holding this dagger, you can expend 1 charge to shed dim light in a 10-foot radius for 10 minutes.",
+    "source": "homebrew"
+  }
+]

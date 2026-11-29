@@ -1,0 +1,22 @@
+[
+  {
+    "id": "dagger",
+    "name": "Dagger",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "piercing",
+    "properties": [
+      "finesse",
+      "light",
+      {
+        "id": "thrown",
+        "range": "20/60"
+      }
+    ],
+    "mastery": "nick",
+    "weight": "1 lb.",
+    "cost": "2 GP",
+    "source": "srd52"
+  }
+]
