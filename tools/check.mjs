@@ -1,11 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, parse } from 'node:path';
 import { parseArgs } from 'node:util';
+import { cardSelectionName, compileCards } from './compile.mjs';
 import { readDeck, readPrintOptions, withRenderer } from './lib/render-core.mjs';
 
 const reportDir = 'dist/report';
 const cardSelector = '#output-container > page > .page-zoom > .card';
-const usage = 'Usage: node tools/check.mjs <deck.json> [more decks...] [--preset letter-poker-3x3] '
+const usage = 'Usage: node tools/check.mjs (<deck.json> [more decks...] | --card <ref> [--card <ref> ...]) '
+  + '[--show-weight-cost] [--preset letter-poker-3x3] '
   + '[--arrangement doublesided|front_only] [--expect-overflow "<title>"]...';
 
 function slug(value) {
@@ -129,6 +131,8 @@ async function main() {
     options: {
       preset: { type: 'string', default: 'letter-poker-3x3' },
       arrangement: { type: 'string' },
+      card: { type: 'string', multiple: true, default: [] },
+      'show-weight-cost': { type: 'boolean' },
       'expect-overflow': { type: 'string', multiple: true, default: [] },
       help: { type: 'boolean', short: 'h' },
     },
@@ -137,9 +141,16 @@ async function main() {
     console.log(usage);
     return;
   }
-  if (!positionals.length) throw new Error(`Expected at least one deck JSON file.\n${usage}`);
+  const refs = values.card;
+  if (refs.length ? positionals.length : !positionals.length) {
+    throw new Error(`Expected deck JSON files or one or more --card references.\n${usage}`);
+  }
+  if (values['show-weight-cost'] && !refs.length) throw new Error('--show-weight-cost requires --card.');
 
   const printOptions = await readPrintOptions(values.preset, values.arrangement);
+  const decks = refs.length
+    ? [{ deckFile: `${cardSelectionName(refs)}.json`, deck: await compileCards(refs, { showWeightCost: values['show-weight-cost'] }) }]
+    : positionals.map(deckFile => ({ deckFile }));
   const expected = new Set(values['expect-overflow']);
   const findings = [];
   const usedPaths = new Set();
@@ -147,9 +158,9 @@ async function main() {
   await mkdir(reportDir, { recursive: true });
 
   await withRenderer(async render => {
-    for (const deckFile of positionals) {
+    for (const { deckFile, deck: compiledDeck } of decks) {
       try {
-        const deck = await readDeck(deckFile);
+        const deck = compiledDeck ?? await readDeck(deckFile);
         await render(deck, printOptions, async (output, options) => {
           const { fontAvailable, issues } = await inspectDeck(output, deck, options);
           if (!fontAvailable && !warnedAboutFont) {

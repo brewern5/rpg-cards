@@ -62,6 +62,15 @@ npm run pdf -- tools/fixtures/sample-deck.json
 
 The example writes `dist/pdf/sample-deck.pdf`. The default preset lays out poker-size cards on US Letter with crop marks and alternating front and back pages. Print double-sided PDFs at actual size and flip on the long edge. Use `--arrangement front_only` for fronts only. Run `npm run build` before rendering decks that use icons.
 
+To print a weapon directly from the game data, use `--card`. The dagger’s stats print on the front and its property rules on the back. Weight and cost are hidden by default. Add `--show-weight-cost` to print them on the front.
+
+```sh
+npm run pdf -- --card weapon:dagger
+npm run pdf -- --card weapon:dagger --show-weight-cost
+```
+
+Repeat `--card` to select more cards. Use `npm run compile -- --card weapon:dagger` to save the same deck as editor JSON in `dist/cards/`.
+
 ### Checking for overflow
 
 Run `npm run check` to test the sample deck. It expects `Unspeakable Vessel` to overflow. To check your own editor-saved decks, pass one or more files to the script.
