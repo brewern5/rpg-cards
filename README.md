@@ -62,6 +62,16 @@ npm run pdf -- tools/fixtures/sample-deck.json
 
 The example writes `dist/pdf/sample-deck.pdf`. The default preset lays out poker-size cards on US Letter with crop marks and alternating front and back pages. Print double-sided PDFs at actual size and flip on the long edge. Use `--arrangement front_only` for fronts only. Run `npm run build` before rendering decks that use icons.
 
+### Checking for overflow
+
+Run `npm run check` to test the sample deck. It expects `Unspeakable Vessel` to overflow. To check your own editor-saved decks, pass one or more files to the script.
+
+```sh
+node tools/check.mjs my-deck.json another-deck.json
+```
+
+Use the same `--preset` and `--arrangement` options as for PDF generation. The check exits with an error for clipped text or cards outside the page. It writes a JSON report and screenshots to `dist/report/`, with zero-based indices that match the cards in each deck file.
+
 Support
 =======
 
