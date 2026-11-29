@@ -1,4 +1,6 @@
 function fix_icon_size(element) {
+  const src = element.getAttribute('data-src');
+  if (!src) return;
   const img = new Image();
 
   const apply = () => {
@@ -8,7 +10,7 @@ function fix_icon_size(element) {
   };
 
   img.onload = apply;
-  img.src = element.getAttribute('data-src');
+  img.src = src;
 
   if (img.complete) {
     apply();

@@ -129,7 +129,7 @@ function cropMarks(pages, options) {
     const c_first = 0;
     const r_last = rows - 1;
     const c_last = cols - 1;
-    for(p = 0; p < pagesLen; p++) {
+    for(let p = 0; p < pagesLen; p++) {
         let i = 0;
         let pag = {
             isBack: options.card_arrangement === "doublesided" && p % 2 === 1,
@@ -148,8 +148,8 @@ function cropMarks(pages, options) {
             ? sortByFlexVisualOrder(document.querySelectorAll(`page:nth-of-type(${p + 1}) .card`), 'row-reverse', cols)
             : [...document.querySelectorAll(`page:nth-of-type(${p + 1}) .card`)];
 
-        for(r = 0; r < rows; r++) {
-            for(c = 0, nc = cols - 1; c < cols; c++, nc--) {
+        for(let r = 0; r < rows; r++) {
+            for(let c = 0, nc = cols - 1; c < cols; c++, nc--) {
                 const card = cards[i];
                 // vertical crop marks
                 if (r_first === r) {
@@ -164,7 +164,7 @@ function cropMarks(pages, options) {
                     if (!collapseCropsRows || r === r_first) showCropMark('top-left-h', card, pag);
                     showCropMark('bottom-left-h', card, pag);
                 } else if (c_last === c) {
-                    if (!collapseCropsCols || r === r_first) showCropMark('top-right-h', card, pag);
+                    if (!collapseCropsRows || r === r_first) showCropMark('top-right-h', card, pag);
                     showCropMark('bottom-right-h', card, pag);
                 }
                 i++;

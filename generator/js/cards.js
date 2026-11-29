@@ -200,6 +200,8 @@ function card_element_type(card_data, options) {
     : "";
 }
 
+const warnedMissingCardIcons = new Set();
+
 function card_element_icon(card_data, options) {
   const re = /url\(\s*(['"]?)(.*?)\1\s*\)/;
   var icons = card_data_icon_front(card_data, options)
@@ -220,14 +222,22 @@ function card_element_icon(card_data, options) {
     img.className = `icon-${icon}`;
     document.body.appendChild(img);
     const match = getComputedStyle(img).backgroundImage?.match(re);
-    let imgUrl = match ? match[2] : null;
-    // sanitize url
-    const u = new URL(imgUrl);
-    imgUrl = ['http:', 'https:'].includes(u.protocol) ? u.href : ''; // u.href is percent encoded
-    // remove temporary image
     img.remove();
+    let imgUrl = '';
+    if (match?.[2]) {
+      try {
+        const url = new URL(match[2]);
+        if (['http:', 'https:'].includes(url.protocol)) imgUrl = url.href;
+      } catch {
+        // Leave invalid URLs empty so the card can still render.
+      }
+    }
+    if (!imgUrl && !warnedMissingCardIcons.has(icon)) {
+      warnedMissingCardIcons.add(icon);
+      console.warn(`Could not resolve card icon ${JSON.stringify(icon)}.`);
+    }
     // colorize
-    const style = icon_color ? `mask:url('${imgUrl}') no-repeat center / contain;background-color:${icon_color};background-image:none;` : '';
+    const style = icon_color && imgUrl ? `mask:url('${imgUrl}') no-repeat center / contain;background-color:${icon_color};background-image:none;` : '';
     // return html
     return `<span class="card-title-${classname} icon-${icon}" data-onload="fix-icon-size" data-src="${imgUrl}" style="${style}"></span>`;
   }).join('');
