@@ -1,0 +1,5 @@
+{
+  "name": "Example Player",
+  "cards": [{ "ref": "weapon:dagger", "count": 2 }],
+  "print": { "show_weight_cost": true }
+}

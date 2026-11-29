@@ -1,0 +1,4 @@
+{
+  "name": "Weapon Reference",
+  "cards": ["property:*", "mastery:*"]
+}

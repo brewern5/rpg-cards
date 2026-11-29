@@ -1,0 +1,10 @@
+{
+  "name": "Valid selection fixture",
+  "cards": [
+    "weapon:dagger",
+    { "ref": "weapon:dagger", "count": 2 },
+    { "select": "weapon", "where": { "category": "simple", "source": "srd52" } },
+    "property:finesse"
+  ],
+  "print": { "show_weight_cost": true, "reference_cards": false }
+}

@@ -1,12 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, parse } from 'node:path';
 import { parseArgs } from 'node:util';
-import { cardSelectionName, compileCards } from './compile.mjs';
+import { cardSelectionName, compileCards, compileDeck } from './compile.mjs';
+import { cliPrintOverrides } from './lib/decks.mjs';
 import { readDeck, readPrintOptions, withRenderer } from './lib/render-core.mjs';
 
 const reportDir = 'dist/report';
 const cardSelector = '#output-container > page > .page-zoom > .card';
-const usage = 'Usage: node tools/check.mjs (<deck.json> [more decks...] | --card <ref> [--card <ref> ...]) '
+const usage = 'Usage: node tools/check.mjs (<editor-deck.json> [more decks...] | --deck <file> [--deck <file> ...] | --card <ref> [--card <ref> ...]) '
   + '[--show-weight-cost] [--no-reference-cards] [--preset letter-poker-3x3] '
   + '[--arrangement doublesided|front_only] [--expect-overflow "<title>"]...';
 
@@ -129,9 +130,10 @@ async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
-      preset: { type: 'string', default: 'letter-poker-3x3' },
+      preset: { type: 'string' },
       arrangement: { type: 'string' },
       card: { type: 'string', multiple: true, default: [] },
+      deck: { type: 'string', multiple: true, default: [] },
       'show-weight-cost': { type: 'boolean' },
       'no-reference-cards': { type: 'boolean' },
       'expect-overflow': { type: 'string', multiple: true, default: [] },
@@ -143,19 +145,23 @@ async function main() {
     return;
   }
   const refs = values.card;
-  if (refs.length ? positionals.length : !positionals.length) {
-    throw new Error(`Expected deck JSON files or one or more --card references.\n${usage}`);
+  const specs = values.deck;
+  const sources = [refs, specs, positionals].filter(entries => entries.length).length;
+  if (sources !== 1) {
+    throw new Error(`Expected editor JSON files, --deck files, or one or more --card references.\n${usage}`);
   }
-  if (values['show-weight-cost'] && !refs.length) throw new Error('--show-weight-cost requires --card.');
-  if (values['no-reference-cards'] && !refs.length) throw new Error('--no-reference-cards requires --card.');
+  if (positionals.length && values['show-weight-cost']) throw new Error('--show-weight-cost requires --card or --deck.');
+  if (positionals.length && values['no-reference-cards']) throw new Error('--no-reference-cards requires --card or --deck.');
 
-  const printOptions = await readPrintOptions(values.preset, values.arrangement);
-  const decks = refs.length
-    ? [{ deckFile: `${cardSelectionName(refs)}.json`, deck: await compileCards(refs, {
-      showWeightCost: values['show-weight-cost'],
-      noReferenceCards: values['no-reference-cards'],
-    }) }]
-    : positionals.map(deckFile => ({ deckFile }));
+  const overrides = cliPrintOverrides(values);
+  const decks = [];
+  if (refs.length) {
+    decks.push({ deckFile: `${cardSelectionName(refs)}.json`, cards: await compileCards(refs, overrides) });
+  } else {
+    for (const deckFile of specs) decks.push({ deckFile, isSpec: true });
+    for (const deckFile of positionals) decks.push({ deckFile });
+  }
+  const directPrint = specs.length ? undefined : await readPrintOptions(overrides.preset, overrides.arrangement);
   const expected = new Set(values['expect-overflow']);
   const findings = [];
   const usedPaths = new Set();
@@ -163,9 +169,12 @@ async function main() {
   await mkdir(reportDir, { recursive: true });
 
   await withRenderer(async render => {
-    for (const { deckFile, deck: compiledDeck } of decks) {
+    for (const { deckFile, cards, isSpec } of decks) {
       try {
-        const deck = compiledDeck ?? await readDeck(deckFile);
+        if (isSpec) console.log(`Checking deck ${JSON.stringify(deckFile)}.`);
+        const compiled = isSpec ? await compileDeck(deckFile, overrides) : undefined;
+        const deck = compiled?.cards ?? cards ?? await readDeck(deckFile);
+        const printOptions = directPrint ?? await readPrintOptions(compiled.print.preset, compiled.print.arrangement);
         await render(deck, printOptions, async (output, options) => {
           const { fontAvailable, issues } = await inspectDeck(output, deck, options);
           if (!fontAvailable && !warnedAboutFont) {

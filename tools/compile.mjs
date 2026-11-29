@@ -1,12 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, parse, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { masteryCard, propertyCard } from '../templates/reference.js';
 import { weaponCard } from '../templates/weapon.js';
 import { loadData } from './lib/data.mjs';
+import { cliPrintOverrides, readDeckSpec } from './lib/decks.mjs';
 
-const usage = 'Usage: node tools/compile.mjs --card <ref> [--card <ref> ...] '
+const usage = 'Usage: node tools/compile.mjs (--deck <file> | --card <ref> [--card <ref> ...]) '
   + '[--show-weight-cost] [--no-reference-cards] [--out dist/cards/<name>.json]';
 
 const cardTypes = new Map([
@@ -82,21 +83,88 @@ export function addReferenceCards(selection, data, { noReferenceCards = false } 
   return result;
 }
 
-export async function compileCards(refs, options = {}) {
-  const { errors, warnings, byType } = await loadData(options.dataDir ?? 'data');
+async function readGameData(dir) {
+  const { errors, warnings, byType } = await loadData(dir ?? 'data');
   for (const { message } of warnings) console.warn(`Warning: ${message}`);
   if (errors.length) throw new Error(errors.map(({ message }) => message).join('\n'));
-  if (!refs.length) throw new Error('Expected at least one --card reference.');
+  return byType;
+}
 
-  const selection = refs.flatMap(ref => resolveCardRef(ref, byType));
-  return addReferenceCards(selection, byType, options)
-    .map(({ type, record }) => cardTypes.get(type).template(record, byType, options));
+function renderSelection(selection, data, options) {
+  return addReferenceCards(selection, data, options).map(({ type, record, count = 1 }) => ({
+    ...cardTypes.get(type).template(record, data, options), count,
+  }));
+}
+
+function resolveEntry(entry, data) {
+  if (typeof entry === 'string') return resolveCardRef(entry, data);
+  if (entry.ref !== undefined) return resolveCardRef(entry.ref, data).map(match => ({ ...match, count: entry.count }));
+
+  const type = entry.select;
+  const kind = cardTypes.get(type);
+  if (!kind) throw new Error(`Unknown select type ${JSON.stringify(type)}.`);
+  const filters = Object.entries(entry.where);
+  const records = [...data.get(kind.dataType).values()].filter(record =>
+    filters.every(([key, value]) => Object.hasOwn(record, key) && isDeepStrictEqual(record[key], value)));
+  if (!records.length) throw new Error(`Select ${JSON.stringify(type)} with ${JSON.stringify(entry.where)} matched no records.`);
+  return records.sort(byName).map(record => ({ type, record }));
+}
+
+export function resolveDeckSelection(deck, file, data) {
+  const selection = [];
+  const weapons = new Map();
+  deck.cards.forEach((entry, index) => {
+    try {
+      for (const { type, record, count = 1 } of resolveEntry(entry, data)) {
+        if (type !== 'weapon') {
+          selection.push({ type, record });
+          continue;
+        }
+        const existing = weapons.get(record.id);
+        if (!existing) {
+          const selected = { type, record, count };
+          selection.push(selected);
+          weapons.set(record.id, selected);
+        } else if (entry.select === undefined) {
+          const total = existing.count + count;
+          if (!Number.isSafeInteger(total)) throw new Error(`Combined count for ${JSON.stringify(record.id)} is too large.`);
+          existing.count = total;
+        }
+      }
+    } catch (error) {
+      throw new Error(`Deck ${JSON.stringify(file)} (${JSON.stringify(deck.name)}) at /cards/${index}: ${error.message}`);
+    }
+  });
+  if (!selection.length) throw new Error(`Deck ${JSON.stringify(file)} (${JSON.stringify(deck.name)}) selected no cards.`);
+  return selection;
+}
+
+export async function compileCards(refs, options = {}) {
+  const data = await readGameData(options.dataDir);
+  if (!refs.length) throw new Error('Expected at least one --card reference.');
+  const selection = refs.flatMap(ref => resolveCardRef(ref, data));
+  return renderSelection(selection, data, options);
+}
+
+export async function compileDeck(deckFile, overrides = {}) {
+  const deck = await readDeckSpec(deckFile);
+  const data = await readGameData(overrides.dataDir);
+  const selection = resolveDeckSelection(deck, deckFile, data);
+  const print = deck.print ?? {};
+  const options = {
+    preset: overrides.preset ?? print.preset,
+    arrangement: overrides.arrangement ?? print.arrangement,
+    showWeightCost: overrides.showWeightCost ?? print.show_weight_cost ?? false,
+    noReferenceCards: overrides.noReferenceCards ?? (print.reference_cards === false),
+  };
+  return { cards: renderSelection(selection, data, options), print: options };
 }
 
 async function main() {
   const { values } = parseArgs({
     options: {
       card: { type: 'string', multiple: true, default: [] },
+      deck: { type: 'string' },
       'show-weight-cost': { type: 'boolean' },
       'no-reference-cards': { type: 'boolean' },
       out: { type: 'string' },
@@ -108,13 +176,15 @@ async function main() {
     return;
   }
 
-  const deck = await compileCards(values.card, {
-    showWeightCost: values['show-weight-cost'],
-    noReferenceCards: values['no-reference-cards'],
-  });
-  const path = resolve(values.out ?? `dist/cards/${cardSelectionName(values.card)}.json`);
+  if (values.deck !== undefined && values.card.length) throw new Error('--deck cannot be combined with --card.');
+  const overrides = cliPrintOverrides(values);
+  const cards = values.deck !== undefined
+    ? (await compileDeck(values.deck, overrides)).cards
+    : await compileCards(values.card, overrides);
+  const name = values.deck !== undefined ? parse(values.deck).name : cardSelectionName(values.card);
+  const path = resolve(values.out ?? `dist/cards/${name}.json`);
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, `${JSON.stringify(deck, null, 2)}\n`);
+  await writeFile(path, `${JSON.stringify(cards, null, 2)}\n`);
   console.log(`Wrote ${path}`);
 }
 

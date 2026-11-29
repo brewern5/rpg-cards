@@ -61,7 +61,7 @@ async function renderDeck(context, baseUrl, deck, preset, overrides) {
   return { output, options: rendered.options };
 }
 
-export async function readPrintOptions(presetName, arrangement) {
+export async function readPrintOptions(presetName = 'letter-poker-3x3', arrangement) {
   const presets = await readJson(presetsFile, 'print presets');
   if (!Object.hasOwn(presets, presetName)) {
     throw new Error(`Unknown preset ${JSON.stringify(presetName)}. Choose ${Object.keys(presets).join(' or ')}.`);
