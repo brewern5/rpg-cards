@@ -4,6 +4,7 @@
   "description": "RPG card generator",
   "main": "generator/generate.html",
   "devDependencies": {
+    "ajv": "^8.20.0",
     "fs-extra": "^11.3.2",
     "http-server": "^14.1.1",
     "mv": "^2.1.1",
@@ -18,7 +19,9 @@
     "start": "npx http-server ./generator",
     "serve": "http-server ./generator",
     "pdf": "node tools/render.mjs",
-    "check": "node tools/check.mjs tools/fixtures/sample-deck.json --expect-overflow \"Unspeakable Vessel\"",
+    "validate": "node tools/validate.mjs",
+    "test:validate": "node tools/test-validate.mjs",
+    "check": "npm run validate && npm run test:validate && node tools/check.mjs tools/fixtures/sample-deck.json --expect-overflow \"Unspeakable Vessel\"",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "node resources/tools/update-icons.js && node resources/tools/update-fonts.js"
   },

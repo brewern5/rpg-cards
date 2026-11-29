@@ -1,0 +1,11 @@
+[
+  {
+    "id": "fixture-item",
+    "name": "Fixture item",
+    "type": "wondrous item",
+    "rarity": "common",
+    "attunement": false,
+    "effect": "<script>blocked</script>",
+    "source": "homebrew"
+  }
+]

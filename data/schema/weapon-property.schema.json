@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Weapon property",
+  "type": "object",
+  "required": ["id", "name", "text", "source"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string" },
+    "text": { "type": "string" },
+    "params": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "not": { "const": "id" } },
+      "uniqueItems": true
+    },
+    "source": { "enum": ["srd52", "homebrew"] }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "fixture-weapon",
+    "name": "Fixture weapon",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "piercing",
+    "mastery": "nick",
+    "source": "homebrew",
+    "properties": [
+      "thrown"
+    ]
+  }
+]
