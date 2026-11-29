@@ -90,7 +90,7 @@ function cleanDirectory(src) {
 function moveFile(src, dst) {
     console.log("  Moving file...");
     return new Promise((resolve, reject) => {
-        fse.move(src, dst, err => {
+        fse.move(src, dst, { overwrite: true }, err => {
             if (err) reject(err);
             else resolve();
         });
@@ -177,7 +177,7 @@ fse.emptyDir(tempDir)
     .then(() => cleanDirectory(tempDir))
     .then(() => downloadFile(downloadUrl, tempFilePath))
     .then(() => unzipAll(tempFilePath, tempDir))
-    .then(() => cleanDirectory(destDir))
+    .then(() => fse.ensureDir(destDir))
     .then(() => moveFile(tempDir+"/"+cssFileName, destDir+"/"+cssFileName))
     .then(() => moveFile(tempDir+"/"+eotFileName, destDir+"/"+eotFileName))
     .then(() => moveFile(tempDir+"/"+ttfFileName, destDir+"/"+ttfFileName))

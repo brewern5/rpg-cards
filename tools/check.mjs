@@ -155,7 +155,7 @@ async function main() {
           if (!fontAvailable && !warnedAboutFont) {
             warnedAboutFont = true;
             findings.push({ code: 'fallback-font', severity: 'warning', deckFile,
-              message: 'Noto Sans is unavailable. Overflow measurements depend on the fallback font. Task 3 will bundle the fonts.' });
+              message: 'The bundled fonts failed to load (Noto Sans). Overflow measurements depend on the fallback font.' });
           }
           const deckFindings = issues.map(issue => {
             const card = deck[issue.index];
