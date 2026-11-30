@@ -31,7 +31,7 @@
     "attunement": true,
     "base": "weapon:dagger",
     "charges": { "max": 3, "recharge": "Regains all expended charges at dawn." },
-    "effect": "This is placeholder homebrew text for a card layout test. Spend one charge to make a small lantern appear above an empty cup. The lantern shines blue while the cup is upright. When you turn the cup over, the lantern changes to red. If you set the cup on its side, the light winks out until you stand the cup upright again. You can move the cup from place to place, and the lantern follows it at the same height. The lantern lasts for ten minutes, then fades with a soft pop. When the light fades, one tiny paper star falls into the cup. The star has no effect.",
+    "effect": "This is placeholder homebrew text for a card layout test. Spend a charge to set a blue light above an empty cup. Turn the cup over and the light turns red. Rest the cup on its side and the light goes out. Put the cup back up to see it shine blue. You can move the cup and the light will go with it. The light stays at the same height as you walk. The light goes out in ten minutes with a pop. A small paper star falls into the cup at the end. The star has no effect and can be kept as a note.",
     "source": "homebrew"
   }
 ]
