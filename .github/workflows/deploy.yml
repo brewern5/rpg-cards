@@ -1,9 +1,7 @@
+# GitHub Pages is not configured on this fork. Deploy only when started manually.
 name: Build and Deploy
 
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
 
 permissions:

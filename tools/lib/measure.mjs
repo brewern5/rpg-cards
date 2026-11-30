@@ -1,6 +1,6 @@
 export const cardSelector = '#output-container > page > .page-zoom > .card';
 
-export async function inspectDeck(output, deck, options) {
+export async function inspectDeck(output, deck, options, { strictIcons = false } = {}) {
   await output.emulateMedia({ media: 'print' });
   // Copies occupy consecutive slots in the renderer's DOM order, including on mirrored backs.
   const sourceIndices = [];
@@ -10,7 +10,7 @@ export async function inspectDeck(output, deck, options) {
     }
   });
 
-  return output.evaluate(async ({ sourceIndices, options }) => {
+  return output.evaluate(async ({ sourceIndices, options, strictIcons }) => {
     // check() can return true for a missing family when Chromium can use a fallback.
     const font = '12px "Noto Sans"';
     const notoSans = await document.fonts.load(font).catch(() => []);
@@ -30,8 +30,8 @@ export async function inspectDeck(output, deck, options) {
         const cardDomIndex = domIndex++;
         const index = sourceIndices[sheet * cardsPerPage + slot];
         const content = card.querySelector(':scope > .card-content > .card-content-container');
-        // Padding has no source card. Only a custom front-style back has a content container.
-        if (index === undefined || (isBack && !content)) return;
+        // Padding has no source card.
+        if (index === undefined) return;
         const face = isBack ? 'back' : 'front';
 
         function record(code, severity, message, overflowPx) {
@@ -40,6 +40,18 @@ export async function inspectDeck(output, deck, options) {
           if (!prior || (overflowPx ?? 0) > (prior.overflowPx ?? 0)) {
             findings.set(key, { code, severity, index, face, message, overflowPx, domIndex: cardDomIndex });
           }
+        }
+
+        // Classic backs have CSS-based icons and no text to measure.
+        if (isBack && !content) {
+          if (strictIcons) {
+            const icon = card.querySelector('.card-back-icon > [class^="icon-"]');
+            const name = icon?.classList[0].slice('icon-'.length);
+            if (name && getComputedStyle(icon).backgroundImage === 'none') {
+              record('missing-icon', 'error', `icon ${JSON.stringify(name)} has no background image`);
+            }
+          }
+          return;
         }
 
         if (content) {
@@ -70,10 +82,10 @@ export async function inspectDeck(output, deck, options) {
 
         const missingIcon = [...card.querySelectorAll('[data-onload="fix-icon-size"]')]
           .some(icon => icon.getAttribute('data-src') === '');
-        if (missingIcon) record('missing-icon', 'warning', 'icon has an empty data-src');
+        if (missingIcon) record('missing-icon', strictIcons ? 'error' : 'warning', 'icon has an empty data-src');
       });
     });
 
     return { fontAvailable, issues: [...findings.values()] };
-  }, { sourceIndices, options });
+  }, { sourceIndices, options, strictIcons });
 }
