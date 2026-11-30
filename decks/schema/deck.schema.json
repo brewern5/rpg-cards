@@ -24,7 +24,7 @@
             "type": "object",
             "required": ["select", "where"],
             "properties": {
-              "select": { "enum": ["weapon", "property", "mastery"] },
+              "select": { "enum": ["weapon", "property", "mastery", "magic-item"] },
               "where": { "type": "object" }
             },
             "additionalProperties": false

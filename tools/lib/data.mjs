@@ -9,6 +9,11 @@ const schemaFiles = new Map([
   ['magic-items.json', 'magic-item'],
 ]);
 const schemaDir = new URL('../../data/schema/', import.meta.url);
+const sourceFiles = new WeakMap();
+
+export function sourceFileForRecord(record) {
+  return sourceFiles.get(record);
+}
 
 async function readJson(file) {
   return JSON.parse(await readFile(file, 'utf8'));
@@ -136,6 +141,7 @@ export async function loadData(dataDir) {
           report('error', entry, '/id', `duplicate id ${JSON.stringify(record.id)}. First defined in ${prior.file} at /${prior.index}/id`);
         } else {
           recordsOfType.set(record.id, entry);
+          sourceFiles.set(record, file);
         }
         entries.push(entry);
       });

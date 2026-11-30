@@ -23,7 +23,7 @@
     "compile": "node tools/compile.mjs",
     "validate": "node tools/validate.mjs",
     "test:validate": "node tools/test-validate.mjs",
-    "check": "npm run validate && npm run test:validate && node tools/check.mjs tools/fixtures/sample-deck.json --expect-overflow \"Unspeakable Vessel\" && node tools/check.mjs --card weapon:dagger && node tools/check.mjs --card weapon:dagger --show-weight-cost && node tools/check.mjs --card \"property:*\" --card \"mastery:*\" && node tools/run-decks.mjs check",
+    "check": "npm run validate && npm run test:validate && node tools/check.mjs tools/fixtures/sample-deck.json --expect-overflow \"Unspeakable Vessel\" && node tools/check.mjs --card weapon:dagger && node tools/check.mjs --card weapon:dagger --show-weight-cost && node tools/check.mjs --card \"property:*\" --card \"mastery:*\" && node tools/run-decks.mjs check && node tools/check.mjs --data tools/fixtures/data-valid --card \"magic-item:*\"",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "node resources/tools/update-icons.js && node resources/tools/update-fonts.js"
   },

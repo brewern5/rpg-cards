@@ -36,6 +36,7 @@ export async function readDeckSpec(file) {
 
 export function cliPrintOverrides(values) {
   return {
+    dataDir: values.data,
     preset: values.preset,
     arrangement: values.arrangement,
     showWeightCost: values['show-weight-cost'],

@@ -23,5 +23,6 @@
     "bonus": { "type": "integer", "minimum": 1, "maximum": 3 },
     "source": { "enum": ["srd52", "homebrew"] }
   },
+  "dependentRequired": { "bonus": ["base"] },
   "additionalProperties": false
 }

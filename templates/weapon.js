@@ -6,8 +6,7 @@ function titleCase(value) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-export function weaponCard(weapon, data, display = {}) {
-  const title = cardText(weapon, weapon.name);
+export function weaponStats(weapon, data) {
   const damage = cardText(weapon, `${weapon.damage} ${titleCase(weapon.damageType)}`);
   const mastery = data.get('weapon-mastery').get(weapon.mastery);
   const masteryName = cardText(mastery, mastery.name);
@@ -20,11 +19,18 @@ export function weaponCard(weapon, data, display = {}) {
     return params.length ? `${name} (${params.join('; ')})` : name;
   });
 
-  const contents = [
-    `subtitle | ${titleCase(weapon.category)} ${titleCase(weapon.kind)} Weapon`,
+  return [
     `property | Damage | ${damage}`,
     `property | Properties | ${properties.join(', ') || '—'}`,
     `property | Mastery | ${masteryName}`,
+  ];
+}
+
+export function weaponCard(weapon, data, display = {}) {
+  const title = cardText(weapon, weapon.name);
+  const contents = [
+    `subtitle | ${titleCase(weapon.category)} ${titleCase(weapon.kind)} Weapon`,
+    ...weaponStats(weapon, data),
   ];
   if (display.showWeightCost) {
     const pairs = [];
