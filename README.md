@@ -75,6 +75,26 @@ Repeat `--card` to select more cards. Use `weapon:<id>` for weapons, `property:<
 
 Use `npm run compile -- --card weapon:dagger` to save the same deck as editor JSON in `dist/cards/`.
 
+### Decks
+
+Use `--deck` to print a saved selection and its print options. For a player deck, copy `decks/players/example-player.json`, give it a name, and adjust the cards and print options.
+
+```sh
+npm run pdf -- --deck decks/players/example-player.json
+npm run pdf -- --deck decks/categories/simple-weapons.json --arrangement front_only
+npm run pdf:all
+```
+
+A deck file has a `name`, a `cards` array, and an optional `print` object. The `cards` array accepts three kinds of entry.
+
+- A ref such as `"weapon:dagger"` or `"property:finesse"` selects one card. `"property:*"` and `"mastery:*"` select all references of that kind.
+- An entry such as `{ "ref": "weapon:dagger", "count": 2 }` sets the number of copies. Repeat the same weapon ref to add copies. Reference cards appear once each.
+- A query such as `{ "select": "weapon", "where": { "category": "simple" } }` selects records whose top-level fields match exactly. Queries support `weapon`, `property`, and `mastery`, and preserve the counts of weapons already selected.
+
+Print defaults are `preset: "letter-poker-3x3"`, `arrangement: "doublesided"`, `show_weight_cost: false`, and `reference_cards: true`. The deck’s `print` settings override the preset defaults. CLI flags such as `--preset`, `--arrangement`, `--show-weight-cost`, and `--no-reference-cards` take precedence over the deck settings. Explicitly selected reference cards still print with `--no-reference-cards`.
+
+`npm run validate` and `npm run check` discover decks recursively under `decks/`. `npm run pdf:all` writes one PDF per deck to `dist/pdf/`. If deck filenames repeat in different folders, those PDFs keep the folder paths to avoid overwriting one another.
+
 ### Checking for overflow
 
 Run `npm run check` to test the sample deck. It expects `Unspeakable Vessel` to overflow. To check your own editor-saved decks, pass one or more files to the script.

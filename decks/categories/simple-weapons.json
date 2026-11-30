@@ -1,0 +1,4 @@
+{
+  "name": "Simple Weapons",
+  "cards": [{ "select": "weapon", "where": { "category": "simple" } }]
+}
