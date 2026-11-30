@@ -13,5 +13,25 @@
     },
     "effect": "While holding this dagger, you can expend 1 charge to shed dim light in a 10-foot radius for 10 minutes.",
     "source": "homebrew"
+  },
+  {
+    "id": "pocket-chalk",
+    "name": "Pocket Chalk",
+    "type": "wondrous item",
+    "rarity": "common",
+    "attunement": "by a wizard",
+    "effect": "This chalk leaves a blue dot that fades after one minute.",
+    "source": "homebrew"
+  },
+  {
+    "id": "practice-lantern-dagger",
+    "name": "Lantern Dagger",
+    "type": "weapon",
+    "rarity": "uncommon",
+    "attunement": true,
+    "base": "weapon:dagger",
+    "charges": { "max": 3, "recharge": "Regains all expended charges at dawn." },
+    "effect": "This is placeholder homebrew text for a card layout test. Spend one charge to make a small lantern appear above an empty cup. The lantern shines blue while the cup is upright. When you turn the cup over, the lantern changes to red. If you set the cup on its side, the light winks out until you stand the cup upright again. You can move the cup from place to place, and the lantern follows it at the same height. The lantern lasts for ten minutes, then fades with a soft pop. When the light fades, one tiny paper star falls into the cup. The star has no effect.",
+    "source": "homebrew"
   }
 ]

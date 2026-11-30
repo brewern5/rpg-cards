@@ -2,19 +2,26 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, parse, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
+import { baseWeaponForItem, magicItemCard } from '../templates/magic-item.js';
 import { masteryCard, propertyCard } from '../templates/reference.js';
 import { weaponCard } from '../templates/weapon.js';
-import { loadData } from './lib/data.mjs';
+import { loadData, sourceFileForRecord } from './lib/data.mjs';
 import { cliPrintOverrides, readDeckSpec } from './lib/decks.mjs';
 
 const usage = 'Usage: node tools/compile.mjs (--deck <file> | --card <ref> [--card <ref> ...]) '
-  + '[--show-weight-cost] [--no-reference-cards] [--out dist/cards/<name>.json]';
+  + '[--data <dir>] [--show-weight-cost] [--no-reference-cards] [--out dist/cards/<name>.json]';
 
 const cardTypes = new Map([
   ['weapon', { dataType: 'weapon', template: weaponCard }],
   ['property', { dataType: 'weapon-property', template: propertyCard }],
   ['mastery', { dataType: 'weapon-mastery', template: masteryCard }],
+  ['magic-item', { dataType: 'magic-item', template: magicItemCard }],
 ]);
+const magicItemSources = new WeakMap();
+
+export function magicItemSource(card) {
+  return magicItemSources.get(card);
+}
 
 const byName = (left, right) => left.name.localeCompare(right.name, 'en') || left.id.localeCompare(right.id, 'en');
 
@@ -66,9 +73,10 @@ export function addReferenceCards(selection, data, { noReferenceCards = false } 
   const properties = data.get('weapon-property');
   const required = new Map(types.map(type => [type, new Set()]));
   for (const { type, record } of selection) {
-    if (type !== 'weapon') continue;
-    for (const id of weaponPropertyReferenceIds(record, properties)) required.get('property').add(id);
-    required.get('mastery').add(record.mastery);
+    const weapon = type === 'weapon' ? record : type === 'magic-item' ? baseWeaponForItem(record, data) : undefined;
+    if (!weapon) continue;
+    for (const id of weaponPropertyReferenceIds(weapon, properties)) required.get('property').add(id);
+    required.get('mastery').add(weapon.mastery);
   }
   for (const type of types) {
     const records = data.get(cardTypes.get(type).dataType);
@@ -91,9 +99,17 @@ async function readGameData(dir) {
 }
 
 function renderSelection(selection, data, options) {
-  return addReferenceCards(selection, data, options).map(({ type, record, count = 1 }) => ({
-    ...cardTypes.get(type).template(record, data, options), count,
-  }));
+  return addReferenceCards(selection, data, options).map(({ type, record, count = 1 }) => {
+    const card = { ...cardTypes.get(type).template(record, data, options), count };
+    if (type === 'magic-item') {
+      magicItemSources.set(card, {
+        id: record.id,
+        file: sourceFileForRecord(record),
+        frontBack: () => ({ ...magicItemCard(record, data, options, 'front-back'), count }),
+      });
+    }
+    return card;
+  });
 }
 
 function resolveEntry(entry, data) {
@@ -112,19 +128,20 @@ function resolveEntry(entry, data) {
 
 export function resolveDeckSelection(deck, file, data) {
   const selection = [];
-  const weapons = new Map();
+  const counted = new Map();
   deck.cards.forEach((entry, index) => {
     try {
       for (const { type, record, count = 1 } of resolveEntry(entry, data)) {
-        if (type !== 'weapon') {
+        if (type !== 'weapon' && type !== 'magic-item') {
           selection.push({ type, record });
           continue;
         }
-        const existing = weapons.get(record.id);
+        const key = `${type}:${record.id}`;
+        const existing = counted.get(key);
         if (!existing) {
           const selected = { type, record, count };
           selection.push(selected);
-          weapons.set(record.id, selected);
+          counted.set(key, selected);
         } else if (entry.select === undefined) {
           const total = existing.count + count;
           if (!Number.isSafeInteger(total)) throw new Error(`Combined count for ${JSON.stringify(record.id)} is too large.`);
@@ -165,6 +182,7 @@ async function main() {
     options: {
       card: { type: 'string', multiple: true, default: [] },
       deck: { type: 'string' },
+      data: { type: 'string' },
       'show-weight-cost': { type: 'boolean' },
       'no-reference-cards': { type: 'boolean' },
       out: { type: 'string' },

@@ -75,6 +75,14 @@ Repeat `--card` to select more cards. Use `weapon:<id>` for weapons, `property:<
 
 Use `npm run compile -- --card weapon:dagger` to save the same deck as editor JSON in `dist/cards/`.
 
+Use `magic-item:<id>` to select a magic item or quote `magic-item:*` to select all magic items. A magic item based on a weapon shares that weapon’s reference cards. Compile, PDF, and check accept `--data <dir>` to select a different data directory for `--card` or `--deck`.
+
+```sh
+npm run pdf -- --data tools/fixtures/data-valid --card magic-item:moonlight-dagger
+```
+
+Compile writes the front layout to editor JSON. When rendering directly from records, PDF and overflow checking can move a long effect and its charges onto a continuation back. Use double-sided output for these cards. The tools report an error if the continuation still clips.
+
 ### Decks
 
 Use `--deck` to print a saved selection and its print options. For a player deck, copy `decks/players/example-player.json`, give it a name, and adjust the cards and print options.
@@ -87,9 +95,9 @@ npm run pdf:all
 
 A deck file has a `name`, a `cards` array, and an optional `print` object. The `cards` array accepts three kinds of entry.
 
-- A ref such as `"weapon:dagger"` or `"property:finesse"` selects one card. `"property:*"` and `"mastery:*"` select all references of that kind.
+- A ref such as `"weapon:dagger"`, `"property:finesse"`, or `"magic-item:moonlight-dagger"` selects one card. `"property:*"`, `"mastery:*"`, and `"magic-item:*"` select all records of that kind.
 - An entry such as `{ "ref": "weapon:dagger", "count": 2 }` sets the number of copies. Repeat the same weapon ref to add copies. Reference cards appear once each.
-- A query such as `{ "select": "weapon", "where": { "category": "simple" } }` selects records whose top-level fields match exactly. Queries support `weapon`, `property`, and `mastery`, and preserve the counts of weapons already selected.
+- A query such as `{ "select": "weapon", "where": { "category": "simple" } }` selects records whose top-level fields match exactly. Queries support `weapon`, `property`, `mastery`, and `magic-item`. They preserve the counts of weapons and items already selected.
 
 Print defaults are `preset: "letter-poker-3x3"`, `arrangement: "doublesided"`, `show_weight_cost: false`, and `reference_cards: true`. The deck’s `print` settings override the preset defaults. CLI flags such as `--preset`, `--arrangement`, `--show-weight-cost`, and `--no-reference-cards` take precedence over the deck settings. Explicitly selected reference cards still print with `--no-reference-cards`.
 

@@ -10,6 +10,7 @@ const invalidCases = [
   ['duplicate-id', /custom[/\\]+weapon-masteries\.json" \["nick"\] \/0\/id: duplicate id "nick".*srd52[/\\]+weapon-masteries\.json/],
   ['disallowed-tag', /magic-items\.json" \["fixture-item"\] \/0\/effect: only <b>, <i> and <br> tags are allowed \(found "<script>"\)/],
   ['wrong-source', /magic-items\.json" \["fixture-item"\] \/0\/source: source must be "homebrew" in custom\//],
+  ['bonus-without-base', /magic-items\.json" \["missing-base"\] \/0\/base: must have property base when property bonus is present/],
 ];
 
 function validateFixture(relativePath, flag = '--data') {
@@ -30,7 +31,7 @@ for (const [name, errorPattern] of invalidCases) {
 
 const { status, stderr, stdout } = validateFixture('data-valid/');
 assert.equal(status, 0, `${stdout}${stderr}`);
-assert.match(stdout, /Validated 6 records \(0 warnings\)\./);
+assert.match(stdout, /Validated 9 records \(0 warnings\)\./);
 console.log('Passed data-valid with a homebrew item based on the SRD dagger.');
 
 const unknownDeck = validateFixture('decks-invalid/', '--decks');

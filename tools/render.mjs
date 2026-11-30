@@ -1,12 +1,14 @@
 import { mkdir } from 'node:fs/promises';
 import { dirname, parse, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { cardSelectionName, compileCards, compileDeck } from './compile.mjs';
+import { cardSelectionName, compileCards, compileDeck, magicItemSource } from './compile.mjs';
 import { cliPrintOverrides } from './lib/decks.mjs';
+import { renderWithFit } from './lib/fit.mjs';
 import { readDeck, readPrintOptions, withRenderer } from './lib/render-core.mjs';
 
 const usage = 'Usage: node tools/render.mjs (<editor-deck.json> | --deck <file> | --card <ref> [--card <ref> ...]) '
-  + '[--show-weight-cost] [--no-reference-cards] [--preset letter-poker-3x3] [--out dist/pdf/<deckname>.pdf] [--arrangement doublesided|front_only]';
+  + '[--data <dir>] [--show-weight-cost] [--no-reference-cards] [--preset letter-poker-3x3] '
+  + '[--out dist/pdf/<deckname>.pdf] [--arrangement doublesided|front_only]';
 
 async function main() {
   const { values, positionals } = parseArgs({
@@ -17,6 +19,7 @@ async function main() {
       arrangement: { type: 'string' },
       card: { type: 'string', multiple: true, default: [] },
       deck: { type: 'string' },
+      data: { type: 'string' },
       'show-weight-cost': { type: 'boolean' },
       'no-reference-cards': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
@@ -44,10 +47,25 @@ async function main() {
   const printOptions = await readPrintOptions(print.preset, print.arrangement);
   const name = refs.length ? cardSelectionName(refs) : parse(spec ?? deckFile).name;
   const path = resolve(values.out ?? `dist/pdf/${name}.pdf`);
-  await withRenderer(render => render(cards, printOptions, async output => {
+  const savePdf = async output => {
     await mkdir(dirname(path), { recursive: true });
     await output.pdf({ path, preferCSSPageSize: true, printBackground: true });
-  }));
+  };
+  await withRenderer(async render => {
+    if (!cards.some(magicItemSource)) return render(cards, printOptions, savePdf);
+
+    return renderWithFit(render, cards, printOptions, (output, fitted, { issues }) => {
+      const errors = issues.filter(issue => issue.severity === 'error' && issue.itemId);
+      if (errors.length) {
+        throw new Error(errors.map(issue => {
+          const card = fitted[issue.index];
+          const title = issue.face === 'back' ? card.back.title : card.title;
+          return `${JSON.stringify(title)} ${issue.message}`;
+        }).join('\n'));
+      }
+      return savePdf(output);
+    });
+  });
   console.log(`Wrote ${path}`);
 }
 

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "missing-base",
+    "name": "Missing Base",
+    "type": "weapon",
+    "rarity": "common",
+    "attunement": false,
+    "bonus": 1,
+    "effect": "The item glows.",
+    "source": "homebrew"
+  }
+]

@@ -1,6 +1,7 @@
 export const weaponColor = 'dimgray';
 export const propertyColor = 'darkslateblue';
 export const masteryColor = 'darkgreen';
+export const magicItemColor = 'midnightblue';
 
 export function cardText(record, value) {
   const text = String(value);
