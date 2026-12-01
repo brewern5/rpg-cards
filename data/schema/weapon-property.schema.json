@@ -12,6 +12,7 @@
       "items": { "type": "string", "minLength": 1, "not": { "const": "id" } },
       "uniqueItems": true
     },
+    "optionalParams": { "$ref": "#/properties/params" },
     "source": { "enum": ["srd52", "homebrew"] }
   },
   "additionalProperties": false

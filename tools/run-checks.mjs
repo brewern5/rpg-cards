@@ -13,6 +13,7 @@ const steps = [
   { report: 'dagger-weighted', args: ['--card', 'weapon:dagger', '--show-weight-cost'] },
   { report: 'references', args: ['--card', 'property:*', '--card', 'mastery:*'] },
   { tool: 'run-decks', report: 'decks', args: ['check'] },
+  { report: 'weapons-weighted', args: ['--deck', 'decks/categories/simple-weapons.json', '--deck', 'decks/categories/martial-weapons.json', '--show-weight-cost'] },
   { report: 'magic-items', args: ['--data', 'tools/fixtures/data-valid', '--card', 'magic-item:*'] },
 ];
 

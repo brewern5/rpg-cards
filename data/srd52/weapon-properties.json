@@ -61,6 +61,9 @@
     "id": "two-handed",
     "name": "Two-Handed",
     "text": "A Two-Handed weapon requires two hands when you attack with it.",
+    "optionalParams": [
+      "condition"
+    ],
     "source": "srd52"
   },
   {

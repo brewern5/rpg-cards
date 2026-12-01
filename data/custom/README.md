@@ -4,6 +4,8 @@ Create the files you need in this directory. Use `weapons.json`, `magic-items.js
 
 Set `"source": "homebrew"` on every record. You can reference SRD property and mastery IDs from a homebrew weapon. Choose a new ID for each homebrew record of the same type, including when you base an item on an SRD weapon.
 
+For a weapon with a custom ability, add a record with an `id`, `name`, full rules `text`, and `"source": "homebrew"` to `weapon-properties.json`. Add that ID to the homebrew weapon's `properties` array in `weapons.json`. The weapon lists the property by name. Explicitly select `property:<id>` to print its full text on a reference card with a Homebrew footer. For a magical ability that belongs to a single item, use the item's `effect` field to print it on the item card.
+
 For example, save this +1 dagger in `data/custom/magic-items.json` and run `npm run validate` from the repository root.
 
 ```json
