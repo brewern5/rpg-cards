@@ -1,0 +1,4 @@
+{
+  "name": "SRD Spell Pilot",
+  "cards": [{ "select": "spell", "where": { "source": "srd52" } }]
+}

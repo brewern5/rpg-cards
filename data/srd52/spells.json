@@ -1,0 +1,80 @@
+[
+  {
+    "id": "counterspell",
+    "name": "Counterspell",
+    "level": 3,
+    "school": "abjuration",
+    "classes": ["Sorcerer", "Warlock", "Wizard"],
+    "castingTime": "Reaction, which you take when you see a creature within 60 feet of yourself casting a spell with Verbal, Somatic, or Material components",
+    "range": "60 feet",
+    "components": "S",
+    "duration": "Instantaneous",
+    "effect": [
+      "You attempt to interrupt a creature in the process of casting a spell. The creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect, and the action, Bonus Action, or Reaction used to cast it is wasted. If that spell was cast with a spell slot, the slot isn’t expended."
+    ],
+    "source": "srd52"
+  },
+  {
+    "id": "detect-magic",
+    "name": "Detect Magic",
+    "level": 1,
+    "school": "divination",
+    "classes": ["Bard", "Cleric", "Druid", "Paladin", "Ranger", "Sorcerer", "Warlock", "Wizard"],
+    "castingTime": "Action or Ritual",
+    "range": "Self",
+    "components": "V, S",
+    "duration": "Concentration, up to 10 minutes",
+    "effect": [
+      "For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the Magic action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell’s school of magic.",
+      "The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead."
+    ],
+    "source": "srd52"
+  },
+  {
+    "id": "fire-bolt",
+    "name": "Fire Bolt",
+    "level": 0,
+    "school": "evocation",
+    "classes": ["Sorcerer", "Wizard"],
+    "castingTime": "Action",
+    "range": "120 feet",
+    "components": "V, S",
+    "duration": "Instantaneous",
+    "effect": [
+      "You hurl a mote of fire at a creature or an object within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 Fire damage. A flammable object hit by this spell starts burning if it isn’t being worn or carried.",
+      "<b><i>Cantrip Upgrade.</i></b> The damage increases by 1d10 when you reach levels 5 (2d10), 11 (3d10), and 17 (4d10)."
+    ],
+    "source": "srd52"
+  },
+  {
+    "id": "revivify",
+    "name": "Revivify",
+    "level": 3,
+    "school": "necromancy",
+    "classes": ["Cleric", "Druid", "Paladin", "Ranger"],
+    "castingTime": "Action",
+    "range": "Touch",
+    "components": "V, S, M (a diamond worth 300+ GP, which the spell consumes)",
+    "duration": "Instantaneous",
+    "effect": [
+      "You touch a creature that has died within the last minute. That creature revives with 1 Hit Point. This spell can’t revive a creature that has died of old age, nor does it restore any missing body parts."
+    ],
+    "source": "srd52"
+  },
+  {
+    "id": "speak-with-dead",
+    "name": "Speak with Dead",
+    "level": 3,
+    "school": "necromancy",
+    "classes": ["Bard", "Cleric", "Wizard"],
+    "castingTime": "Action",
+    "range": "10 feet",
+    "components": "V, S, M (burning incense)",
+    "duration": "10 minutes",
+    "effect": [
+      "You grant the semblance of life to a corpse of your choice within range, allowing it to answer questions you pose. The corpse must have a mouth, and this spell fails if the deceased creature was Undead when it died. The spell also fails if the corpse was the target of this spell within the past 10 days.",
+      "Until the spell ends, you can ask the corpse up to five questions. The corpse knows only what it knew in life, including the languages it knew. Answers are usually brief, cryptic, or repetitive, and the corpse is under no compulsion to offer a truthful answer if you are antagonistic toward it or it recognizes you as an enemy. This spell doesn’t return the creature’s soul to its body, only its animating spirit. Thus, the corpse can’t learn new information, doesn’t comprehend anything that has happened since it died, and can’t speculate about future events."
+    ],
+    "source": "srd52"
+  }
+]

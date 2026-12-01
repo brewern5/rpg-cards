@@ -1,5 +1,6 @@
 export const weaponColor = 'dimgray';
 export const armorColor = 'darkslategray';
+export const spellColor = 'indigo';
 export const propertyColor = 'darkslateblue';
 export const masteryColor = 'darkgreen';
 export const magicItemColor = 'midnightblue';

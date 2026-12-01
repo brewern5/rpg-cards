@@ -5,6 +5,7 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { armorCard } from '../templates/armor.js';
 import { baseWeaponForItem, magicItemCard } from '../templates/magic-item.js';
 import { masteryCard, propertyCard } from '../templates/reference.js';
+import { spellCard } from '../templates/spell.js';
 import { weaponCard } from '../templates/weapon.js';
 import { loadData, sourceFileForRecord } from './lib/data.mjs';
 import { cliPrintOverrides, readDeckSpec } from './lib/decks.mjs';
@@ -15,14 +16,15 @@ const usage = 'Usage: node tools/compile.mjs (--deck <file> | --card <ref> [--ca
 const cardTypes = new Map([
   ['weapon', { dataType: 'weapon', template: weaponCard }],
   ['armor', { dataType: 'armor', template: armorCard }],
+  ['spell', { dataType: 'spell', template: spellCard, continuationLabel: 'spell' }],
   ['property', { dataType: 'weapon-property', template: propertyCard }],
   ['mastery', { dataType: 'weapon-mastery', template: masteryCard }],
-  ['magic-item', { dataType: 'magic-item', template: magicItemCard }],
+  ['magic-item', { dataType: 'magic-item', template: magicItemCard, continuationLabel: 'magic item' }],
 ]);
-const magicItemSources = new WeakMap();
+const cardSources = new WeakMap();
 
-export function magicItemSource(card) {
-  return magicItemSources.get(card);
+export function cardSource(card) {
+  return cardSources.get(card);
 }
 
 const byName = (left, right) => left.name.localeCompare(right.name, 'en') || left.id.localeCompare(right.id, 'en');
@@ -89,12 +91,14 @@ async function readGameData(dir) {
 
 function renderSelection(selection, data, options) {
   return addReferenceCards(selection, data, options).map(({ type, record, count = 1 }) => {
-    const card = { ...cardTypes.get(type).template(record, data, options), count };
-    if (type === 'magic-item') {
-      magicItemSources.set(card, {
+    const { template, continuationLabel } = cardTypes.get(type);
+    const card = { ...template(record, data, options), count };
+    if (continuationLabel) {
+      cardSources.set(card, {
+        label: continuationLabel,
         id: record.id,
         file: sourceFileForRecord(record),
-        frontBack: () => ({ ...magicItemCard(record, data, options, 'front-back'), count }),
+        frontBack: () => ({ ...template(record, data, options, 'front-back'), count }),
       });
     }
     return card;
