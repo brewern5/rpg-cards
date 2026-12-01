@@ -74,7 +74,7 @@ npm run pdf -- tools/fixtures/sample-deck.json
 
 The example writes `dist/pdf/sample-deck.pdf`. Use `--deck` for a saved selection that uses the format described under [Decks](#decks).
 
-To print a weapon directly from the game data, use `--card`. Weapon cards show stats and name their properties and mastery. The full rules print on separate reference cards, once per deck. The dagger deck includes Finesse, Light, Range, Thrown, and Nick. Weight and cost are hidden by default. Add `--show-weight-cost` to print them on the weapon card.
+To print a weapon directly from the game data, use `--card`. Each weapon card shows its attack and damage formulas and the full mastery effect. Apply the mastery if your character has unlocked it. The deck includes shared references for the property and mastery rules, once each. The dagger deck includes Finesse, Light, Range, Thrown, and Nick. Weight and cost are hidden by default. Add `--show-weight-cost` to print them on the weapon card.
 
 ```sh
 npm run pdf -- --card weapon:dagger
