@@ -19,48 +19,60 @@ Forum
 Click [here](https://github.com/mephitrpg/rpg-cards/discussions) for project updates or to start a discussion.
 
 
-Installation and Updating
-=========================
+## Quick start
 
-This project consists almost exclusively of static HTML/CSS/JavaScript files, but it needs to be build at least one time to work.
+Use Node.js 24 with npm, the same version as CI. If you need a checkout, clone the fork and enter its directory.
 
-The build will update /generator/icons folder with content from:
-- The [game-icons](http://game-icons.net) project.
-- Fonts from the [gameicons-font](https://seiyria.com/gameicons-font) project.
-- And any .png or .svg files you have added to ./resources/custom-icons (you must build the project and refresh the page in the browser in order to use them).
+```sh
+git clone https://github.com/brewern5/rpg-cards.git
+cd rpg-cards
+```
 
-To setup or update this project:
+Run these commands in the repository root.
 
-1. Checkout this GIT repository
-2. Make sure you have [Node.js](https://nodejs.org/) installed. The Node installation usually bundles the `npm` command-line interface. We strongly recommend using a Node version manager like [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.
-3. Open the Terminal (or Command Prompt for Windows)
-4. Go to the repository folder
-4. Run `npm install`
+```sh
+npm ci
+npm run build
+npx playwright install chromium
+npm run pdf -- --deck decks/players/example-player.json
+```
 
-To build this project:
+Open `dist/pdf/example-player.pdf`. It contains two Daggers and five shared reference cards on one front page and one mirrored back page. Use the [print settings](#print-settings) below for duplex printing.
 
-- Run `npm run build`
+`npm run build` downloads the icon assets and font, and adds PNG or SVG files from `resources/custom-icons/`. Run it again after adding a custom icon, then refresh the editor. [Game Icons](https://game-icons.net/) · [Game-icons font](https://seiyria.com/gameicons-font/)
 
-To lanunch the generator locally on your browser:
+On Linux, use `npx playwright install --with-deps chromium` if Chromium needs system dependencies.
 
-- Run `npm start` to run the local HTTP server, then open one of the indicated URLs (e.g. http://localhost:8080) in your browser. Please use localhost instead of other aliases, since it is treated as a [secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts). This enables access to more advanced JavaScript features.
+### Use the browser editor
 
-To deply the generator into a website:
+1. After `npm ci` and `npm run build`, run `npm start` and open [http://localhost:8080](http://localhost:8080), or use the port shown in the terminal.
+2. In **File**, choose **Add sample** or **Open** an editor-saved deck.
+3. In **Page**, choose **US letter** and **Poker US**. Set **Cards/page** to 3 × 3 and both **Bleed** fields to `0mm`. Select **Double sided** and enable **Crop marks**.
+4. Click **Generate**. Print the output tab with the settings below, or use **Save as PDF** in the print dialog.
 
-- Deploy the content of the `./generator` folder to your server (i.e. using an FTP client)
+## Print settings
+
+| Setting | Value |
+| --- | --- |
+| Paper | US Letter, 8.5 × 11 in, portrait |
+| Scale | Actual size or 100% |
+| Margins | None when printing from the browser |
+| Background graphics | On when printing from the browser |
+| Headers and footers | Off when printing from the browser |
+| Two-sided printing | Flip on the long edge |
+
+The default `letter-poker-3x3` preset fits up to nine 2.5 × 3.5 in cards per side with crop marks and zero bleed. Print one test sheet, measure a card between the crop marks, and check front-to-back alignment before printing the rest. Use `--arrangement front_only` when you only need the fronts. The `letter-poker-3x3-bleed` preset adds 2 mm total bleed in each dimension. Its outer crop marks can extend beyond the printable area.
 
 Generating a PDF
 ================
 
-From the repository root, install the dependencies and Chromium, then pass an editor-saved deck JSON file to `pdf`.
+After setup, pass an editor-saved deck JSON file directly to `pdf`.
 
 ```sh
-npm ci
-npx playwright install chromium
 npm run pdf -- tools/fixtures/sample-deck.json
 ```
 
-The example writes `dist/pdf/sample-deck.pdf`. The default preset lays out poker-size cards on US Letter with crop marks and alternating front and back pages. Print double-sided PDFs at actual size and flip on the long edge. Use `--arrangement front_only` for fronts only. Run `npm run build` before rendering decks that use icons.
+The example writes `dist/pdf/sample-deck.pdf`. Use `--deck` for a saved selection that uses the format described under [Decks](#decks).
 
 To print a weapon directly from the game data, use `--card`. Weapon cards show stats and name their properties and mastery. The full rules print on separate reference cards, once per deck. The dagger deck includes Finesse, Light, Range, Thrown, and Nick. Weight and cost are hidden by default. Add `--show-weight-cost` to print them on the weapon card.
 
@@ -105,10 +117,11 @@ Print defaults are `preset: "letter-poker-3x3"`, `arrangement: "doublesided"`, `
 
 ### Checking for overflow
 
-Run `npm run check` to test the sample deck. It expects `Unspeakable Vessel` to overflow. To check your own editor-saved decks, pass one or more files to the script.
+Run `npm run check` to validate the game data and deck files and check the sample, example decks, and fixtures for clipping. The sample fixture intentionally clips `Unspeakable Vessel`. To check your own decks, use `--deck` for a saved selection or pass an editor-saved JSON file directly.
 
 ```sh
 node tools/check.mjs my-deck.json another-deck.json
+node tools/check.mjs --deck decks/players/example-player.json
 ```
 
 Use the same `--preset` and `--arrangement` options as for PDF generation. The check exits with an error for clipped text or cards outside the page. It writes a JSON report and screenshots to `dist/report/`, with zero-based indices that match the cards in each deck file.
@@ -117,13 +130,17 @@ Use the same `--preset` and `--arrangement` options as for PDF generation. The c
 
 Run `npm run validate` to check the SRD and homebrew JSON files. Use `npm run validate -- --data <dir>` for a separate data directory. See the [homebrew example](data/custom/README.md) for the file format.
 
-This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at <https://www.dndbeyond.com/srd>. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at <https://creativecommons.org/licenses/by/4.0/legalcode>.
-
 ### Continuous integration
 
 The **Check card decks** workflow runs on pull requests and pushes to `master`. It builds or restores the icons, runs `npm run check:ci`, and generates the deck PDFs. The local `npm run check` runs the same suite with missing icons treated as warnings. CI treats missing icons as errors.
 
 Open the workflow run and look under **Artifacts** for `pdfs` and `overflow-report`. The report includes JSON findings and screenshots. CI uploads any files it produced even when a check fails and keeps them for 14 days.
+
+To host the editor, serve the built `generator/` directory from a static host. The GitHub Pages workflow on this fork runs manually after Pages is configured.
+
+## SRD 5.2 attribution
+
+This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at <https://www.dndbeyond.com/srd>. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at <https://creativecommons.org/licenses/by/4.0/legalcode>.
 
 Support
 =======
@@ -145,7 +162,7 @@ FAQ
   - A modern browser (Chrome, Edge, Safari).
   - IE and Firefox are not supported (Firefox due to privacy concerns).
 - Cards are generated without icons and background colors, what's wrong?
-  - Enable printing backround images in your browser print dialog
+  - Run `npm run build` to generate the icons, and enable **Background graphics** in the browser print dialog. See [Print settings](#print-settings).
 - The layout of the cards is broken (e.g., cards are placed outside the page), what's wrong?
   - Check your page size, card size, and cards/page settings. If you ask the generator to place 4x4 poker-sized cards on a A4 paper, they won't fit and they will overflow the page.
 
