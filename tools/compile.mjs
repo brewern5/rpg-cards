@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { baseWeaponForItem, magicItemCard } from '../templates/magic-item.js';
 import { masteryCard, propertyCard } from '../templates/reference.js';
-import { weaponCard } from '../templates/weapon.js';
+import { inlineWeaponPropertyRules, weaponCard } from '../templates/weapon.js';
 import { loadData, sourceFileForRecord } from './lib/data.mjs';
 import { cliPrintOverrides, readDeckSpec } from './lib/decks.mjs';
 
@@ -74,8 +74,10 @@ export function addReferenceCards(selection, data, { noReferenceCards = false } 
   for (const { type, record } of selection) {
     const weapon = type === 'weapon' ? record : type === 'magic-item' ? baseWeaponForItem(record, data) : undefined;
     if (!weapon) continue;
-    for (const id of weaponPropertyReferenceIds(weapon)) required.get('property').add(id);
-    required.get('mastery').add(weapon.mastery);
+    for (const id of weaponPropertyReferenceIds(weapon)) {
+      if (type === 'magic-item' || !inlineWeaponPropertyRules.has(id)) required.get('property').add(id);
+    }
+    if (type === 'magic-item') required.get('mastery').add(weapon.mastery);
   }
   for (const type of types) {
     const records = data.get(cardTypes.get(type).dataType);

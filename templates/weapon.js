@@ -1,6 +1,7 @@
 import { cardText, sourceFooter, weaponColor } from './shared.js';
 
 const weaponIcons = { melee: 'plain-dagger', ranged: 'bow-arrow' };
+export const inlineWeaponPropertyRules = new Map([['finesse', 'choose STR or DEX for both rolls']]);
 
 function titleCase(value) {
   return value.charAt(0).toUpperCase() + value.slice(1);
@@ -17,7 +18,7 @@ function weaponRolls(weapon) {
   const versatile = weapon.properties.find(reference => propertyId(reference) === 'versatile');
   const baseDamage = cardText(weapon, weapon.damage);
   const damage = versatile ? `${baseDamage} (${cardText(weapon, versatile.damage)} in two-handed melee)` : baseDamage;
-  const damageFormula = /^\d+$/.test(baseDamage) && !versatile ? `${damage} (fixed)` : `${damage} + same mod`;
+  const damageFormula = /^\d+$/.test(baseDamage) && !versatile ? `${damage} (fixed)` : `${damage} + ${ability}`;
   const damageType = cardText(weapon, titleCase(weapon.damageType));
   return [
     `property | Attack | d20 + ${ability} + prof. bonus (if proficient)`,
@@ -25,11 +26,13 @@ function weaponRolls(weapon) {
   ];
 }
 
-function weaponPropertyLine(weapon, data) {
+function weaponPropertyLine(weapon, data, showFinesseRule = false) {
   const properties = weapon.properties.map(reference => {
     const id = propertyId(reference);
     const property = data.get('weapon-property').get(id);
     const name = cardText(property, property.name);
+    const inlineRule = showFinesseRule && inlineWeaponPropertyRules.get(id);
+    if (inlineRule) return `${name} (${inlineRule})`;
     const keys = new Set([...(property.params ?? []), ...(property.optionalParams ?? [])]);
     const params = [...keys].filter(param => Object.hasOwn(reference, param)).map(param => cardText(weapon, reference[param]));
     return params.length ? `${name} (${params.join('; ')})` : name;
@@ -54,7 +57,7 @@ export function weaponCard(weapon, data, display = {}) {
   const contents = [
     `subtitle | ${titleCase(weapon.category)} ${titleCase(weapon.kind)} Weapon`,
     ...weaponRolls(weapon),
-    weaponPropertyLine(weapon, data),
+    weaponPropertyLine(weapon, data, true),
   ];
   if (display.showWeightCost) {
     const pairs = [];
@@ -63,7 +66,7 @@ export function weaponCard(weapon, data, display = {}) {
     if (pairs.length) contents.push(['property', ...pairs].join(' | '));
   }
   const mastery = data.get('weapon-mastery').get(weapon.mastery);
-  contents.push(`description | Mastery: ${cardText(mastery, mastery.name)} (if unlocked) | ${cardText(mastery, mastery.text)}`,
+  contents.push(`description | ${cardText(mastery, mastery.name)} (requires Weapon Mastery) | ${cardText(mastery, mastery.text)}`,
     sourceFooter(weapon.source));
 
   return {
