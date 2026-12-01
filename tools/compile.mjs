@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, parse, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
+import { armorCard } from '../templates/armor.js';
 import { baseWeaponForItem, magicItemCard } from '../templates/magic-item.js';
 import { masteryCard, propertyCard } from '../templates/reference.js';
 import { weaponCard } from '../templates/weapon.js';
@@ -13,6 +14,7 @@ const usage = 'Usage: node tools/compile.mjs (--deck <file> | --card <ref> [--ca
 
 const cardTypes = new Map([
   ['weapon', { dataType: 'weapon', template: weaponCard }],
+  ['armor', { dataType: 'armor', template: armorCard }],
   ['property', { dataType: 'weapon-property', template: propertyCard }],
   ['mastery', { dataType: 'weapon-mastery', template: masteryCard }],
   ['magic-item', { dataType: 'magic-item', template: magicItemCard }],
@@ -119,7 +121,7 @@ export function resolveDeckSelection(deck, file, data) {
   deck.cards.forEach((entry, index) => {
     try {
       for (const { type, record, count = 1 } of resolveEntry(entry, data)) {
-        if (type !== 'weapon' && type !== 'magic-item') {
+        if (type === 'property' || type === 'mastery') {
           selection.push({ type, record });
           continue;
         }

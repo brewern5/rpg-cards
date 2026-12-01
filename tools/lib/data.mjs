@@ -6,6 +6,7 @@ const schemaFiles = new Map([
   ['weapon-properties.json', 'weapon-property'],
   ['weapon-masteries.json', 'weapon-mastery'],
   ['weapons.json', 'weapon'],
+  ['armor.json', 'armor'],
   ['magic-items.json', 'magic-item'],
 ]);
 const schemaDir = new URL('../../data/schema/', import.meta.url);

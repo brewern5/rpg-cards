@@ -1,0 +1,12 @@
+{
+  "categories": {
+    "light": { "don": "1 minute", "doff": "1 minute", "addDexterity": true },
+    "medium": { "don": "5 minutes", "doff": "1 minute", "addDexterity": true, "dexterityCap": 2 },
+    "heavy": { "don": "10 minutes", "doff": "5 minutes" },
+    "shield": { "don": "Utilize action", "doff": "Utilize action" }
+  },
+  "lowStrength": "Speed reduced by 10 ft. below this score.",
+  "stealth": "Disadvantage on Dexterity (Stealth) checks.",
+  "armorTraining": "Without training, you have Disadvantage on any D20 Test that involves Strength or Dexterity, and you can't cast spells.",
+  "shieldTraining": "You gain the Armor Class benefit of a Shield only if you have training with it."
+}

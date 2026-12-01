@@ -14,6 +14,7 @@ const steps = [
   { report: 'references', args: ['--card', 'property:*', '--card', 'mastery:*'] },
   { tool: 'run-decks', report: 'decks', args: ['check'] },
   { report: 'weapons-weighted', args: ['--deck', 'decks/categories/simple-weapons.json', '--deck', 'decks/categories/martial-weapons.json', '--show-weight-cost'] },
+  { report: 'armor-weighted', args: ['--deck', 'decks/categories/armor.json', '--show-weight-cost'] },
   { report: 'magic-items', args: ['--data', 'tools/fixtures/data-valid', '--card', 'magic-item:*'] },
 ];
 
