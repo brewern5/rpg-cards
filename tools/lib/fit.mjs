@@ -17,12 +17,12 @@ function withItemDiagnostics(result, sources, frontOnly) {
   return { ...result, issues };
 }
 
-export async function renderWithFit(render, cards, printOptions, useOutput) {
+export async function renderWithFit(render, cards, printOptions, useOutput, measurementOptions) {
   // Compiled cards carry their source record in memory. Editor JSON stays editable and renders as supplied.
   const sources = cards.map(magicItemSource);
   const continued = new Set();
   const result = await render(cards, printOptions, async (output, options) => {
-    const measured = await inspectDeck(output, cards, options);
+    const measured = await inspectDeck(output, cards, options, measurementOptions);
     const frontOnly = options.card_arrangement === 'front_only';
     if (!frontOnly) {
       for (const issue of measured.issues) {
@@ -37,7 +37,7 @@ export async function renderWithFit(render, cards, printOptions, useOutput) {
 
   const fitted = cards.map((card, index) => continued.has(index) ? sources[index].frontBack() : card);
   return render(fitted, printOptions, async (output, options) => {
-    const measured = await inspectDeck(output, fitted, options);
+    const measured = await inspectDeck(output, fitted, options, measurementOptions);
     return useOutput(output, fitted, withItemDiagnostics(measured, sources, false));
   });
 }

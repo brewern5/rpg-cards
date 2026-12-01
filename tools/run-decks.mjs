@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { basename, dirname, join, parse, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { findDeckFiles } from './lib/decks.mjs';
 
 function run(tool, args) {
@@ -11,12 +12,20 @@ function run(tool, args) {
 }
 
 async function main() {
-  const mode = process.argv[2];
-  if (mode !== 'pdf' && mode !== 'check') throw new Error('Usage: node tools/run-decks.mjs pdf|check');
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: { 'strict-icons': { type: 'boolean' } },
+  });
+  const [mode] = positionals;
+  if (positionals.length !== 1 || (mode !== 'check' && (mode !== 'pdf' || values['strict-icons']))) {
+    throw new Error('Usage: node tools/run-decks.mjs pdf | check [--strict-icons]');
+  }
   const decks = await findDeckFiles();
   if (!decks.length) throw new Error('No deck files found in decks/.');
   if (mode === 'check') {
-    run('check', decks.flatMap(file => ['--deck', file]));
+    const args = decks.flatMap(file => ['--deck', file]);
+    if (values['strict-icons']) args.push('--strict-icons');
+    run('check', args);
     return;
   }
 

@@ -10,7 +10,7 @@ import { readDeck, readPrintOptions, withRenderer } from './lib/render-core.mjs'
 const reportDir = 'dist/report';
 const usage = 'Usage: node tools/check.mjs (<editor-deck.json> [more decks...] | --deck <file> [--deck <file> ...] | --card <ref> [--card <ref> ...]) '
   + '[--data <dir>] [--show-weight-cost] [--no-reference-cards] [--preset letter-poker-3x3] '
-  + '[--arrangement doublesided|front_only] [--expect-overflow "<title>"]...';
+  + '[--arrangement doublesided|front_only] [--expect-overflow "<title>"]... [--strict-icons]';
 
 function slug(value) {
   return value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
@@ -61,6 +61,7 @@ async function main() {
       'show-weight-cost': { type: 'boolean' },
       'no-reference-cards': { type: 'boolean' },
       'expect-overflow': { type: 'string', multiple: true, default: [] },
+      'strict-icons': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -112,7 +113,7 @@ async function main() {
           });
           findings.push(...deckFindings);
           await screenshotErrors(output, deckFile, deckFindings, usedPaths);
-        });
+        }, { strictIcons: values['strict-icons'] });
       } catch (error) {
         findings.push({ code: 'deck-check-failed', severity: 'error', deckFile, message: error.message });
       }

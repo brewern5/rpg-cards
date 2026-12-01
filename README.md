@@ -119,6 +119,12 @@ Run `npm run validate` to check the SRD and homebrew JSON files. Use `npm run va
 
 This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at <https://www.dndbeyond.com/srd>. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at <https://creativecommons.org/licenses/by/4.0/legalcode>.
 
+### Continuous integration
+
+The **Check card decks** workflow runs on pull requests and pushes to `master`. It builds or restores the icons, runs `npm run check:ci`, and generates the deck PDFs. The local `npm run check` runs the same suite with missing icons treated as warnings. CI treats missing icons as errors.
+
+Open the workflow run and look under **Artifacts** for `pdfs` and `overflow-report`. The report includes JSON findings and screenshots. CI uploads any files it produced even when a check fails and keeps them for 14 days.
+
 Support
 =======
 
