@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { baseWeaponForItem, magicItemCard } from '../templates/magic-item.js';
 import { masteryCard, propertyCard } from '../templates/reference.js';
-import { inlineWeaponPropertyRules, weaponCard } from '../templates/weapon.js';
+import { weaponCard } from '../templates/weapon.js';
 import { loadData, sourceFileForRecord } from './lib/data.mjs';
 import { cliPrintOverrides, readDeckSpec } from './lib/decks.mjs';
 
@@ -47,13 +47,6 @@ function resolveCardRef(ref, data) {
   return [{ type, record }];
 }
 
-function weaponPropertyReferenceIds(weapon) {
-  const ids = weapon.properties.map(reference => typeof reference === 'string' ? reference : reference.id);
-  // Range explains the two numbers carried by properties such as Thrown and Ammunition.
-  if (weapon.properties.some(reference => typeof reference === 'object' && Object.hasOwn(reference, 'range'))) ids.push('range');
-  return ids;
-}
-
 // Accept resolved { type, record, count? } entries from either direct selections or deck files.
 export function addReferenceCards(selection, data, { noReferenceCards = false } = {}) {
   const types = ['property', 'mastery'];
@@ -70,25 +63,18 @@ export function addReferenceCards(selection, data, { noReferenceCards = false } 
   }
   if (noReferenceCards) return result;
 
-  const required = new Map(types.map(type => [type, new Set()]));
+  const masteryIds = selectedIds.get('mastery');
+  const masteries = data.get('weapon-mastery');
+  const references = [];
   for (const { type, record } of selection) {
-    const weapon = type === 'weapon' ? record : type === 'magic-item' ? baseWeaponForItem(record, data) : undefined;
-    if (!weapon) continue;
-    for (const id of weaponPropertyReferenceIds(weapon)) {
-      if (type === 'magic-item' || !inlineWeaponPropertyRules.has(id)) required.get('property').add(id);
-    }
-    if (type === 'magic-item') required.get('mastery').add(weapon.mastery);
+    const id = type === 'magic-item' ? baseWeaponForItem(record, data)?.mastery : undefined;
+    if (id === undefined || masteryIds.has(id)) continue;
+    const mastery = masteries.get(id);
+    if (!mastery) throw new Error(`Required mastery reference ${JSON.stringify(id)} is missing from the data.`);
+    masteryIds.add(id);
+    references.push(mastery);
   }
-  for (const type of types) {
-    const records = data.get(cardTypes.get(type).dataType);
-    const missing = [...required.get(type)].filter(id => !selectedIds.get(type).has(id));
-    const references = missing.map(id => {
-      const record = records.get(id);
-      if (!record) throw new Error(`Required ${type} reference ${JSON.stringify(id)} is missing from the data.`);
-      return record;
-    });
-    for (const record of references.sort(byName)) result.push({ type, record });
-  }
+  for (const record of references.sort(byName)) result.push({ type: 'mastery', record });
   return result;
 }
 

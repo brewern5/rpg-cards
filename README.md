@@ -37,7 +37,7 @@ npx playwright install chromium
 npm run pdf -- --deck decks/players/example-player.json
 ```
 
-Open `dist/pdf/example-player.pdf`. It contains two Daggers and three shared reference cards on one front page and one mirrored back page. Use the [print settings](#print-settings) below for duplex printing.
+Open `dist/pdf/example-player.pdf`. It contains two Daggers on one front page and one mirrored back page. Use the [print settings](#print-settings) below for duplex printing.
 
 `npm run build` downloads the icon assets and font, and adds PNG or SVG files from `resources/custom-icons/`. Run it again after adding a custom icon, then refresh the editor. [Game Icons](https://game-icons.net/) · [Game-icons font](https://seiyria.com/gameicons-font/)
 
@@ -74,7 +74,7 @@ npm run pdf -- tools/fixtures/sample-deck.json
 
 The example writes `dist/pdf/sample-deck.pdf`. Use `--deck` for a saved selection that uses the format described under [Decks](#decks).
 
-To print a weapon directly from the game data, use `--card`. Each weapon card names the ability modifier in each roll formula and prints the full mastery effect. Apply the mastery if your character has Weapon Mastery with that weapon. The Dagger shows its Finesse rule and Nick effect on the front. Its shared reference cards are Light, Range, and Thrown. You can still explicitly select a Finesse or Nick reference card. Weight and cost are hidden by default. Add `--show-weight-cost` to print them on the weapon card.
+To print a weapon directly from the game data, use `--card`. Each weapon card names the ability modifier in each roll formula and prints the full mastery effect. Apply the mastery if your character has Weapon Mastery with that weapon. The Dagger shows its Finesse rule and Nick effect on the front. Property cards print only when explicitly selected. Weight and cost are hidden by default. Add `--show-weight-cost` to print them on the weapon card.
 
 ```sh
 npm run pdf -- --card weapon:dagger
@@ -87,7 +87,7 @@ Repeat `--card` to select more cards. Use `weapon:<id>` for weapons, `property:<
 
 Use `npm run compile -- --card weapon:dagger` to save the same deck as editor JSON in `dist/cards/`.
 
-Use `magic-item:<id>` to select a magic item or quote `magic-item:*` to select all magic items. A magic item based on a weapon shares that weapon’s reference cards. Compile, PDF, and check accept `--data <dir>` to select a different data directory for `--card` or `--deck`.
+Use `magic-item:<id>` to select a magic item or quote `magic-item:*` to select all magic items. A magic item based on a weapon includes that weapon’s mastery reference by default. Compile, PDF, and check accept `--data <dir>` to select a different data directory for `--card` or `--deck`.
 
 ```sh
 npm run pdf -- --data tools/fixtures/data-valid --card magic-item:moonlight-dagger

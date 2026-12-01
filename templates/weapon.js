@@ -1,7 +1,7 @@
 import { cardText, sourceFooter, weaponColor } from './shared.js';
 
 const weaponIcons = { melee: 'plain-dagger', ranged: 'bow-arrow' };
-export const inlineWeaponPropertyRules = new Map([['finesse', 'choose STR or DEX for both rolls']]);
+const inlineWeaponPropertyRules = new Map([['finesse', 'choose STR or DEX for both rolls']]);
 
 function titleCase(value) {
   return value.charAt(0).toUpperCase() + value.slice(1);
