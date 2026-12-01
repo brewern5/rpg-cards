@@ -15,7 +15,8 @@ export function weaponStats(weapon, data) {
     const id = typeof reference === 'string' ? reference : reference.id;
     const property = data.get('weapon-property').get(id);
     const name = cardText(property, property.name);
-    const params = (property.params ?? []).map(param => cardText(weapon, reference[param]));
+    const keys = new Set([...(property.params ?? []), ...(property.optionalParams ?? [])]);
+    const params = [...keys].filter(param => Object.hasOwn(reference, param)).map(param => cardText(weapon, reference[param]));
     return params.length ? `${name} (${params.join('; ')})` : name;
   });
 

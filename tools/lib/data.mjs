@@ -51,13 +51,14 @@ function checkWeapon(entry, properties, masteries, report) {
       report('error', entry, path, `unknown weapon property ${JSON.stringify(id)}`);
       return;
     }
-    const declared = property.record.params ?? [];
+    const required = property.record.params ?? [];
+    const declared = [...required, ...(property.record.optionalParams ?? [])];
     for (const key of Object.keys(values)) {
       if (!declared.includes(key)) {
         report('error', entry, `${path}/${pointerPart(key)}`, `undeclared parameter ${JSON.stringify(key)} for property ${JSON.stringify(id)}`);
       }
     }
-    for (const key of declared) {
+    for (const key of required) {
       if (!Object.hasOwn(values, key)) {
         report('error', entry, path, `missing required parameter ${JSON.stringify(key)} for property ${JSON.stringify(id)}`);
       }

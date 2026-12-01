@@ -1,0 +1,4 @@
+{
+  "name": "Martial Weapons",
+  "cards": [{ "select": "weapon", "where": { "category": "martial" } }]
+}

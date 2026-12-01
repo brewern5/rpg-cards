@@ -102,6 +102,7 @@ Use `--deck` to print a saved selection and its print options. For a player deck
 ```sh
 npm run pdf -- --deck decks/players/example-player.json
 npm run pdf -- --deck decks/categories/simple-weapons.json --arrangement front_only
+npm run pdf -- --deck decks/categories/martial-weapons.json
 npm run pdf:all
 ```
 

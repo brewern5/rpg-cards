@@ -1,5 +1,20 @@
 [
   {
+    "id": "club",
+    "name": "Club",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "bludgeoning",
+    "properties": [
+      "light"
+    ],
+    "mastery": "slow",
+    "weight": "2 lb.",
+    "cost": "1 SP",
+    "source": "srd52"
+  },
+  {
     "id": "dagger",
     "name": "Dagger",
     "category": "simple",
@@ -17,6 +32,650 @@
     "mastery": "nick",
     "weight": "1 lb.",
     "cost": "2 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "greatclub",
+    "name": "Greatclub",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "bludgeoning",
+    "properties": [
+      "two-handed"
+    ],
+    "mastery": "push",
+    "weight": "10 lb.",
+    "cost": "2 SP",
+    "source": "srd52"
+  },
+  {
+    "id": "handaxe",
+    "name": "Handaxe",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "slashing",
+    "properties": [
+      "light",
+      {
+        "id": "thrown",
+        "range": "20/60"
+      }
+    ],
+    "mastery": "vex",
+    "weight": "2 lb.",
+    "cost": "5 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "javelin",
+    "name": "Javelin",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "thrown",
+        "range": "30/120"
+      }
+    ],
+    "mastery": "slow",
+    "weight": "2 lb.",
+    "cost": "5 SP",
+    "source": "srd52"
+  },
+  {
+    "id": "light-hammer",
+    "name": "Light Hammer",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "bludgeoning",
+    "properties": [
+      "light",
+      {
+        "id": "thrown",
+        "range": "20/60"
+      }
+    ],
+    "mastery": "nick",
+    "weight": "2 lb.",
+    "cost": "2 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "mace",
+    "name": "Mace",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "bludgeoning",
+    "properties": [],
+    "mastery": "sap",
+    "weight": "4 lb.",
+    "cost": "5 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "quarterstaff",
+    "name": "Quarterstaff",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "bludgeoning",
+    "properties": [
+      {
+        "id": "versatile",
+        "damage": "1d8"
+      }
+    ],
+    "mastery": "topple",
+    "weight": "4 lb.",
+    "cost": "2 SP",
+    "source": "srd52"
+  },
+  {
+    "id": "sickle",
+    "name": "Sickle",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "slashing",
+    "properties": [
+      "light"
+    ],
+    "mastery": "nick",
+    "weight": "2 lb.",
+    "cost": "1 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "spear",
+    "name": "Spear",
+    "category": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "thrown",
+        "range": "20/60"
+      },
+      {
+        "id": "versatile",
+        "damage": "1d8"
+      }
+    ],
+    "mastery": "sap",
+    "weight": "3 lb.",
+    "cost": "1 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "dart",
+    "name": "Dart",
+    "category": "simple",
+    "kind": "ranged",
+    "damage": "1d4",
+    "damageType": "piercing",
+    "properties": [
+      "finesse",
+      {
+        "id": "thrown",
+        "range": "20/60"
+      }
+    ],
+    "mastery": "vex",
+    "weight": "1/4 lb.",
+    "cost": "5 CP",
+    "source": "srd52"
+  },
+  {
+    "id": "light-crossbow",
+    "name": "Light Crossbow",
+    "category": "simple",
+    "kind": "ranged",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "80/320",
+        "ammunition": "Bolt"
+      },
+      "loading",
+      "two-handed"
+    ],
+    "mastery": "slow",
+    "weight": "5 lb.",
+    "cost": "25 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "shortbow",
+    "name": "Shortbow",
+    "category": "simple",
+    "kind": "ranged",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "80/320",
+        "ammunition": "Arrow"
+      },
+      "two-handed"
+    ],
+    "mastery": "vex",
+    "weight": "2 lb.",
+    "cost": "25 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "sling",
+    "name": "Sling",
+    "category": "simple",
+    "kind": "ranged",
+    "damage": "1d4",
+    "damageType": "bludgeoning",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "30/120",
+        "ammunition": "Bullet"
+      }
+    ],
+    "mastery": "slow",
+    "cost": "1 SP",
+    "source": "srd52"
+  },
+  {
+    "id": "battleaxe",
+    "name": "Battleaxe",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "slashing",
+    "properties": [
+      {
+        "id": "versatile",
+        "damage": "1d10"
+      }
+    ],
+    "mastery": "topple",
+    "weight": "4 lb.",
+    "cost": "10 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "flail",
+    "name": "Flail",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "bludgeoning",
+    "properties": [],
+    "mastery": "sap",
+    "weight": "2 lb.",
+    "cost": "10 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "glaive",
+    "name": "Glaive",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d10",
+    "damageType": "slashing",
+    "properties": [
+      "heavy",
+      "reach",
+      "two-handed"
+    ],
+    "mastery": "graze",
+    "weight": "6 lb.",
+    "cost": "20 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "greataxe",
+    "name": "Greataxe",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d12",
+    "damageType": "slashing",
+    "properties": [
+      "heavy",
+      "two-handed"
+    ],
+    "mastery": "cleave",
+    "weight": "7 lb.",
+    "cost": "30 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "greatsword",
+    "name": "Greatsword",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "2d6",
+    "damageType": "slashing",
+    "properties": [
+      "heavy",
+      "two-handed"
+    ],
+    "mastery": "graze",
+    "weight": "6 lb.",
+    "cost": "50 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "halberd",
+    "name": "Halberd",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d10",
+    "damageType": "slashing",
+    "properties": [
+      "heavy",
+      "reach",
+      "two-handed"
+    ],
+    "mastery": "cleave",
+    "weight": "6 lb.",
+    "cost": "20 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "lance",
+    "name": "Lance",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d10",
+    "damageType": "piercing",
+    "properties": [
+      "heavy",
+      "reach",
+      {
+        "id": "two-handed",
+        "condition": "unless mounted"
+      }
+    ],
+    "mastery": "topple",
+    "weight": "6 lb.",
+    "cost": "10 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "longsword",
+    "name": "Longsword",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "slashing",
+    "properties": [
+      {
+        "id": "versatile",
+        "damage": "1d10"
+      }
+    ],
+    "mastery": "sap",
+    "weight": "3 lb.",
+    "cost": "15 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "maul",
+    "name": "Maul",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "2d6",
+    "damageType": "bludgeoning",
+    "properties": [
+      "heavy",
+      "two-handed"
+    ],
+    "mastery": "topple",
+    "weight": "10 lb.",
+    "cost": "10 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "morningstar",
+    "name": "Morningstar",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "properties": [],
+    "mastery": "sap",
+    "weight": "4 lb.",
+    "cost": "15 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "pike",
+    "name": "Pike",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d10",
+    "damageType": "piercing",
+    "properties": [
+      "heavy",
+      "reach",
+      "two-handed"
+    ],
+    "mastery": "push",
+    "weight": "18 lb.",
+    "cost": "5 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "rapier",
+    "name": "Rapier",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "properties": [
+      "finesse"
+    ],
+    "mastery": "vex",
+    "weight": "2 lb.",
+    "cost": "25 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "scimitar",
+    "name": "Scimitar",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "slashing",
+    "properties": [
+      "finesse",
+      "light"
+    ],
+    "mastery": "nick",
+    "weight": "3 lb.",
+    "cost": "25 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "shortsword",
+    "name": "Shortsword",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      "finesse",
+      "light"
+    ],
+    "mastery": "vex",
+    "weight": "2 lb.",
+    "cost": "10 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "trident",
+    "name": "Trident",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "thrown",
+        "range": "20/60"
+      },
+      {
+        "id": "versatile",
+        "damage": "1d10"
+      }
+    ],
+    "mastery": "topple",
+    "weight": "4 lb.",
+    "cost": "5 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "warhammer",
+    "name": "Warhammer",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "bludgeoning",
+    "properties": [
+      {
+        "id": "versatile",
+        "damage": "1d10"
+      }
+    ],
+    "mastery": "push",
+    "weight": "5 lb.",
+    "cost": "15 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "war-pick",
+    "name": "War Pick",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "versatile",
+        "damage": "1d10"
+      }
+    ],
+    "mastery": "sap",
+    "weight": "2 lb.",
+    "cost": "5 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "whip",
+    "name": "Whip",
+    "category": "martial",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "slashing",
+    "properties": [
+      "finesse",
+      "reach"
+    ],
+    "mastery": "slow",
+    "weight": "3 lb.",
+    "cost": "2 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "blowgun",
+    "name": "Blowgun",
+    "category": "martial",
+    "kind": "ranged",
+    "damage": "1",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "25/100",
+        "ammunition": "Needle"
+      },
+      "loading"
+    ],
+    "mastery": "vex",
+    "weight": "1 lb.",
+    "cost": "10 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "hand-crossbow",
+    "name": "Hand Crossbow",
+    "category": "martial",
+    "kind": "ranged",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "30/120",
+        "ammunition": "Bolt"
+      },
+      "light",
+      "loading"
+    ],
+    "mastery": "vex",
+    "weight": "3 lb.",
+    "cost": "75 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "heavy-crossbow",
+    "name": "Heavy Crossbow",
+    "category": "martial",
+    "kind": "ranged",
+    "damage": "1d10",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "100/400",
+        "ammunition": "Bolt"
+      },
+      "heavy",
+      "loading",
+      "two-handed"
+    ],
+    "mastery": "push",
+    "weight": "18 lb.",
+    "cost": "50 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "longbow",
+    "name": "Longbow",
+    "category": "martial",
+    "kind": "ranged",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "150/600",
+        "ammunition": "Arrow"
+      },
+      "heavy",
+      "two-handed"
+    ],
+    "mastery": "slow",
+    "weight": "2 lb.",
+    "cost": "50 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "musket",
+    "name": "Musket",
+    "category": "martial",
+    "kind": "ranged",
+    "damage": "1d12",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "40/120",
+        "ammunition": "Bullet"
+      },
+      "loading",
+      "two-handed"
+    ],
+    "mastery": "slow",
+    "weight": "10 lb.",
+    "cost": "500 GP",
+    "source": "srd52"
+  },
+  {
+    "id": "pistol",
+    "name": "Pistol",
+    "category": "martial",
+    "kind": "ranged",
+    "damage": "1d10",
+    "damageType": "piercing",
+    "properties": [
+      {
+        "id": "ammunition",
+        "range": "30/90",
+        "ammunition": "Bullet"
+      },
+      "loading"
+    ],
+    "mastery": "vex",
+    "weight": "3 lb.",
+    "cost": "250 GP",
     "source": "srd52"
   }
 ]

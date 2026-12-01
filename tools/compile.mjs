@@ -47,10 +47,10 @@ function resolveCardRef(ref, data) {
   return [{ type, record }];
 }
 
-function weaponPropertyReferenceIds(weapon, properties) {
+function weaponPropertyReferenceIds(weapon) {
   const ids = weapon.properties.map(reference => typeof reference === 'string' ? reference : reference.id);
   // Range explains the two numbers carried by properties such as Thrown and Ammunition.
-  if (ids.some(id => properties.get(id).params?.includes('range'))) ids.push('range');
+  if (weapon.properties.some(reference => typeof reference === 'object' && Object.hasOwn(reference, 'range'))) ids.push('range');
   return ids;
 }
 
@@ -70,12 +70,11 @@ export function addReferenceCards(selection, data, { noReferenceCards = false } 
   }
   if (noReferenceCards) return result;
 
-  const properties = data.get('weapon-property');
   const required = new Map(types.map(type => [type, new Set()]));
   for (const { type, record } of selection) {
     const weapon = type === 'weapon' ? record : type === 'magic-item' ? baseWeaponForItem(record, data) : undefined;
     if (!weapon) continue;
-    for (const id of weaponPropertyReferenceIds(weapon, properties)) required.get('property').add(id);
+    for (const id of weaponPropertyReferenceIds(weapon)) required.get('property').add(id);
     required.get('mastery').add(weapon.mastery);
   }
   for (const type of types) {
