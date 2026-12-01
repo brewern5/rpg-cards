@@ -1,0 +1,4 @@
+{
+  "name": "Armor and Shields",
+  "cards": [{ "select": "armor", "where": { "source": "srd52" } }]
+}

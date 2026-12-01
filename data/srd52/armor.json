@@ -1,0 +1,15 @@
+[
+  { "id": "padded-armor", "name": "Padded Armor", "category": "light", "ac": 11, "stealthDisadvantage": true, "weight": "8 lb.", "cost": "5 GP", "source": "srd52" },
+  { "id": "leather-armor", "name": "Leather Armor", "category": "light", "ac": 11, "stealthDisadvantage": false, "weight": "10 lb.", "cost": "10 GP", "source": "srd52" },
+  { "id": "studded-leather-armor", "name": "Studded Leather Armor", "category": "light", "ac": 12, "stealthDisadvantage": false, "weight": "13 lb.", "cost": "45 GP", "source": "srd52" },
+  { "id": "hide-armor", "name": "Hide Armor", "category": "medium", "ac": 12, "stealthDisadvantage": false, "weight": "12 lb.", "cost": "10 GP", "source": "srd52" },
+  { "id": "chain-shirt", "name": "Chain Shirt", "category": "medium", "ac": 13, "stealthDisadvantage": false, "weight": "20 lb.", "cost": "50 GP", "source": "srd52" },
+  { "id": "scale-mail", "name": "Scale Mail", "category": "medium", "ac": 14, "stealthDisadvantage": true, "weight": "45 lb.", "cost": "50 GP", "source": "srd52" },
+  { "id": "breastplate", "name": "Breastplate", "category": "medium", "ac": 14, "stealthDisadvantage": false, "weight": "20 lb.", "cost": "400 GP", "source": "srd52" },
+  { "id": "half-plate-armor", "name": "Half Plate Armor", "category": "medium", "ac": 15, "stealthDisadvantage": true, "weight": "40 lb.", "cost": "750 GP", "source": "srd52" },
+  { "id": "ring-mail", "name": "Ring Mail", "category": "heavy", "ac": 14, "stealthDisadvantage": true, "weight": "40 lb.", "cost": "30 GP", "source": "srd52" },
+  { "id": "chain-mail", "name": "Chain Mail", "category": "heavy", "ac": 16, "strength": 13, "stealthDisadvantage": true, "weight": "55 lb.", "cost": "75 GP", "source": "srd52" },
+  { "id": "splint-armor", "name": "Splint Armor", "category": "heavy", "ac": 17, "strength": 15, "stealthDisadvantage": true, "weight": "60 lb.", "cost": "200 GP", "source": "srd52" },
+  { "id": "plate-armor", "name": "Plate Armor", "category": "heavy", "ac": 18, "strength": 15, "stealthDisadvantage": true, "weight": "65 lb.", "cost": "1,500 GP", "source": "srd52" },
+  { "id": "shield", "name": "Shield", "category": "shield", "ac": 2, "stealthDisadvantage": false, "weight": "6 lb.", "cost": "10 GP", "source": "srd52" }
+]
