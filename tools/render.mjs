@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { dirname, parse, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { cardSelectionName, compileCards, compileDeck, magicItemSource } from './compile.mjs';
+import { cardSelectionName, cardSource, compileCards, compileDeck } from './compile.mjs';
 import { cliPrintOverrides } from './lib/decks.mjs';
 import { renderWithFit } from './lib/fit.mjs';
 import { readDeck, readPrintOptions, withRenderer } from './lib/render-core.mjs';
@@ -52,10 +52,10 @@ async function main() {
     await output.pdf({ path, preferCSSPageSize: true, printBackground: true });
   };
   await withRenderer(async render => {
-    if (!cards.some(magicItemSource)) return render(cards, printOptions, savePdf);
+    if (!cards.some(cardSource)) return render(cards, printOptions, savePdf);
 
     return renderWithFit(render, cards, printOptions, (output, fitted, { issues }) => {
-      const errors = issues.filter(issue => issue.severity === 'error' && issue.itemId);
+      const errors = issues.filter(issue => issue.severity === 'error' && cardSource(cards[issue.index]));
       if (errors.length) {
         throw new Error(errors.map(issue => {
           const card = fitted[issue.index];

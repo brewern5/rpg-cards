@@ -7,6 +7,7 @@ const schemaFiles = new Map([
   ['weapon-masteries.json', 'weapon-mastery'],
   ['weapons.json', 'weapon'],
   ['armor.json', 'armor'],
+  ['spells.json', 'spell'],
   ['magic-items.json', 'magic-item'],
 ]);
 const schemaDir = new URL('../../data/schema/', import.meta.url);
@@ -29,8 +30,7 @@ function schemaPath(error) {
   return key === undefined ? error.instancePath : `${error.instancePath}/${pointerPart(key)}`;
 }
 
-function checkText(entry, field, report) {
-  const text = entry.record[field];
+function checkText(entry, field, report, text = entry.record[field]) {
   if (text === undefined) return;
   const tags = text.matchAll(/<[a-z/!?][^>]*(?:>|$)/gi);
   for (const [tag] of tags) {
@@ -159,7 +159,11 @@ export async function loadData(dataDir) {
   const weapons = recordsByType.get('weapons.json');
   for (const entry of entries) {
     checkText(entry, 'text', report);
-    checkText(entry, 'effect', report);
+    if (entry.filename === 'spells.json') {
+      entry.record.effect.forEach((text, index) => checkText(entry, `effect/${index}`, report, text));
+    } else {
+      checkText(entry, 'effect', report);
+    }
     if (entry.filename === 'weapons.json') checkWeapon(entry, properties, masteries, report);
     const base = entry.record.base;
     if (base !== undefined && !weapons.has(base.slice('weapon:'.length))) {

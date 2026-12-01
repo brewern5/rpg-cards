@@ -1,6 +1,6 @@
 # Homebrew data
 
-Create the files you need in this directory. Use `weapons.json`, `armor.json`, `magic-items.json`, `weapon-properties.json`, or `weapon-masteries.json`. Each file contains an array of records that follows the same schema as its counterpart in `data/srd52/`.
+Create the files you need in this directory. Use `weapons.json`, `armor.json`, `spells.json`, `magic-items.json`, `weapon-properties.json`, or `weapon-masteries.json`. Each file contains an array of records that follows the same schema as its counterpart in `data/srd52/`.
 
 Set `"source": "homebrew"` on every record. You can reference SRD property and mastery IDs from a homebrew weapon. Choose a new ID for each homebrew record of the same type, including when you base an item on an SRD weapon.
 

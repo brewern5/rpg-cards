@@ -1,7 +1,7 @@
-import { magicItemSource } from '../compile.mjs';
+import { cardSource } from '../compile.mjs';
 import { inspectDeck } from './measure.mjs';
 
-function withItemDiagnostics(result, sources, frontOnly) {
+function withSourceDiagnostics(result, sources, frontOnly) {
   const issues = result.issues.map(issue => {
     const source = sources[issue.index];
     if (!source || issue.severity !== 'error') return issue;
@@ -9,9 +9,9 @@ function withItemDiagnostics(result, sources, frontOnly) {
     const suggestion = needsBack ? ' The effect needs a back page. Use --arrangement doublesided.' : '';
     return {
       ...issue,
-      itemId: source.id,
+      [source.label === 'spell' ? 'spellId' : 'itemId']: source.id,
       dataFile: source.file,
-      message: `${issue.message} (magic item ${JSON.stringify(source.id)} in ${JSON.stringify(source.file)}).${suggestion}`,
+      message: `${issue.message} (${source.label} ${JSON.stringify(source.id)} in ${JSON.stringify(source.file)}).${suggestion}`,
     };
   });
   return { ...result, issues };
@@ -19,7 +19,7 @@ function withItemDiagnostics(result, sources, frontOnly) {
 
 export async function renderWithFit(render, cards, printOptions, useOutput, measurementOptions) {
   // Compiled cards carry their source record in memory. Editor JSON stays editable and renders as supplied.
-  const sources = cards.map(magicItemSource);
+  const sources = cards.map(cardSource);
   const continued = new Set();
   const result = await render(cards, printOptions, async (output, options) => {
     const measured = await inspectDeck(output, cards, options, measurementOptions);
@@ -31,13 +31,13 @@ export async function renderWithFit(render, cards, printOptions, useOutput, meas
         }
       }
     }
-    if (!continued.size) return useOutput(output, cards, withItemDiagnostics(measured, sources, frontOnly));
+    if (!continued.size) return useOutput(output, cards, withSourceDiagnostics(measured, sources, frontOnly));
   });
   if (!continued.size) return result;
 
   const fitted = cards.map((card, index) => continued.has(index) ? sources[index].frontBack() : card);
   return render(fitted, printOptions, async (output, options) => {
     const measured = await inspectDeck(output, fitted, options, measurementOptions);
-    return useOutput(output, fitted, withItemDiagnostics(measured, sources, false));
+    return useOutput(output, fitted, withSourceDiagnostics(measured, sources, false));
   });
 }
