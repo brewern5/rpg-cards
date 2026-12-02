@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Class Feature",
+  "type": "object",
+  "required": ["id", "name", "class", "level", "text", "source"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "$ref": "#/$defs/text" },
+    "class": { "$ref": "#/$defs/text" },
+    "subclass": { "$ref": "#/$defs/text" },
+    "level": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "text": { "$ref": "#/$defs/text" },
+    "source": { "enum": ["srd52", "homebrew"] }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": "^[^|]+$" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Fighter and Champion, Levels 1–3",
+  "cards": [
+    "class-feature:fighter-fighting-style",
+    "class-feature:fighter-second-wind",
+    "class-feature:fighter-weapon-mastery",
+    "class-feature:fighter-action-surge",
+    "class-feature:fighter-tactical-mind",
+    "class-feature:fighter-subclass",
+    "class-feature:fighter-champion-improved-critical",
+    "class-feature:fighter-champion-remarkable-athlete"
+  ]
+}

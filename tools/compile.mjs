@@ -3,6 +3,7 @@ import { dirname, parse, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { armorCard } from '../templates/armor.js';
+import { classFeatureCard } from '../templates/class-feature.js';
 import { baseWeaponForItem, magicItemCard } from '../templates/magic-item.js';
 import { masteryCard, propertyCard } from '../templates/reference.js';
 import { weaponCard } from '../templates/weapon.js';
@@ -15,6 +16,7 @@ const usage = 'Usage: node tools/compile.mjs (--deck <file> | --card <ref> [--ca
 const cardTypes = new Map([
   ['weapon', { dataType: 'weapon', template: weaponCard }],
   ['armor', { dataType: 'armor', template: armorCard }],
+  ['class-feature', { dataType: 'class-feature', template: classFeatureCard }],
   ['property', { dataType: 'weapon-property', template: propertyCard }],
   ['mastery', { dataType: 'weapon-mastery', template: masteryCard }],
   ['magic-item', { dataType: 'magic-item', template: magicItemCard }],
