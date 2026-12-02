@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fighter-fighting-style",
+    "name": "Fighting Style",
+    "class": "Fighter",
+    "level": 1,
+    "text": "You have honed your martial prowess and gain a Fighting Style feat of your choice (see “Feats”). Defense is recommended.\n\nWhenever you gain a Fighter level, you can replace the feat you chose with a different Fighting Style feat.",
+    "source": "srd52"
+  },
+  {
+    "id": "fighter-second-wind",
+    "name": "Second Wind",
+    "class": "Fighter",
+    "level": 1,
+    "text": "You have a limited well of physical and mental stamina that you can draw on. As a Bonus Action, you can use it to regain Hit Points equal to 1d10 plus your Fighter level.\n\nYou can use this feature twice. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest.\n\nWhen you reach certain Fighter levels, you gain more uses of this feature, as shown in the Second Wind column of the Fighter Features table.\n\n<b>Fighter levels:</b> 3 uses at level 4, 4 uses at level 10.",
+    "source": "srd52"
+  },
+  {
+    "id": "fighter-weapon-mastery",
+    "name": "Weapon Mastery",
+    "class": "Fighter",
+    "level": 1,
+    "text": "Your training with weapons allows you to use the mastery properties of three kinds of Simple or Martial weapons of your choice. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.\n\nWhen you reach certain Fighter levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Fighter Features table.\n\n<b>Fighter levels:</b> 4 weapon kinds at level 4, 5 at level 10, 6 at level 16.",
+    "source": "srd52"
+  },
+  {
+    "id": "fighter-action-surge",
+    "name": "Action Surge",
+    "class": "Fighter",
+    "level": 2,
+    "text": "You can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action, except the Magic action.\n\nOnce you use this feature, you can’t do so again until you finish a Short or Long Rest. Starting at level 17, you can use it twice before a rest but only once on a turn.",
+    "source": "srd52"
+  },
+  {
+    "id": "fighter-tactical-mind",
+    "name": "Tactical Mind",
+    "class": "Fighter",
+    "level": 2,
+    "text": "You have a mind for tactics on and off the battlefield. When you fail an ability check, you can expend a use of your Second Wind to push yourself toward success. Rather than regaining Hit Points, you roll 1d10 and add the number rolled to the ability check, potentially turning it into a success. If the check still fails, this use of Second Wind isn’t expended.",
+    "source": "srd52"
+  },
+  {
+    "id": "fighter-subclass",
+    "name": "Fighter Subclass",
+    "class": "Fighter",
+    "level": 3,
+    "text": "You gain a Fighter subclass of your choice. The Champion subclass is detailed after this class’s description. A subclass is a specialization that grants you features at certain Fighter levels. For the rest of your career, you gain each of your subclass’s features that are of your Fighter level or lower.",
+    "source": "srd52"
+  },
+  {
+    "id": "fighter-champion-improved-critical",
+    "name": "Improved Critical",
+    "class": "Fighter",
+    "subclass": "Champion",
+    "level": 3,
+    "text": "Your attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.",
+    "source": "srd52"
+  },
+  {
+    "id": "fighter-champion-remarkable-athlete",
+    "name": "Remarkable Athlete",
+    "class": "Fighter",
+    "subclass": "Champion",
+    "level": 3,
+    "text": "Thanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.",
+    "source": "srd52"
+  }
+]
